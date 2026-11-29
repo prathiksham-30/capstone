@@ -96,6 +96,20 @@ export default async function decorate(block) {
   const category = config.category || 'all';
   const limit = parseInt(config.limit, 10) || 12;
 
+  // Auto-detect category from current product (for PDP related products)
+  let resolvedCategory = category;
+  if (category === 'auto') {
+    const getPdpProduct = () => Reflect.get(window, '__pdpProduct');
+    await new Promise((resolve) => {
+      const check = () => {
+        if (getPdpProduct()) resolve();
+        else setTimeout(check, 200);
+      };
+      check();
+    });
+    resolvedCategory = getPdpProduct()?.category || 'all';
+  }
+
   // ✅ Read both brand and tag filters from URL
   const urlParams = new URLSearchParams(window.location.search);
   const brandFilter = urlParams.get('brand');
@@ -110,9 +124,9 @@ export default async function decorate(block) {
 
   // Fetch more when filtering so we have enough after filtering
   const fetchLimit = (brandFilter || tagFilter) ? 200 : limit;
-  const fetchedProducts = SHOPEDGE_CATEGORIES.includes(category)
-    ? await fetchProductsByCategory(category, fetchLimit)
-    : await fetchProductsByApiCategory(category, fetchLimit);
+  const fetchedProducts = SHOPEDGE_CATEGORIES.includes(resolvedCategory)
+    ? await fetchProductsByCategory(resolvedCategory, fetchLimit)
+    : await fetchProductsByApiCategory(resolvedCategory, fetchLimit);
 
   // ✅ Apply brand filter
   let products = fetchedProducts.filter((product) => (
@@ -138,7 +152,7 @@ export default async function decorate(block) {
   const grid = document.createElement('div');
   grid.className = 'product-teaser-grid';
   block.classList.add('product-teaser-listing');
-  products.forEach((p) => grid.append(renderCard(p, category)));
+  products.forEach((p) => grid.append(renderCard(p, resolvedCategory)));
 
   block.innerHTML = '';
   block.append(grid);

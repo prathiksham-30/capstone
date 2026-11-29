@@ -1,0 +1,43 @@
+.product-specs-inner h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0 0 1rem 0;
+}
+
+.product-specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.product-specs-table tr {
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.product-specs-table tr:last-child {
+  border-bottom: none;
+}
+
+.product-specs-table th {
+  text-align: left;
+  padding: 0.65rem 1rem 0.65rem 0;
+  color: #666;
+  font-weight: 600;
+  width: 35%;
+  vertical-align: top;
+}
+
+.product-specs-table td {
+  padding: 0.65rem 0;
+  color: #333;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .product-specs-table th,
+  .product-specs-table td {
+    padding: 0.5rem 0;
+    font-size: 0.82rem;
+  }
+}
