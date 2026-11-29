@@ -1,12 +1,19 @@
 import { fetchProductById } from '../../scripts/api.js';
 
 function getProductId(block) {
+  // 1. Check ?id= query param
+  const urlParams = new URLSearchParams(window.location.search);
+  const qId = parseInt(urlParams.get('id'), 10);
+  if (!Number.isNaN(qId)) return qId;
+
+  // 2. Check block config
   const configured = block.querySelector(':scope > div > div:last-child')?.textContent.trim();
   if (configured && configured !== 'auto') return parseInt(configured, 10);
-  // Auto-detect from URL path e.g. /product/42
-  const parts = window.location.pathname.split('/');
-  const id = parseInt(parts[parts.length - 1], 10);
-  return Number.isNaN(id) ? null : id;
+
+  // 3. Check URL path /product/42
+  const parts = window.location.pathname.split('/').filter(Boolean);
+  const pId = parseInt(parts[parts.length - 1], 10);
+  return Number.isNaN(pId) ? null : pId;
 }
 
 export default async function decorate(block) {
