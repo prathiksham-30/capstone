@@ -334,28 +334,36 @@ main img {
    ALL PRODUCTS LISTING
    ══════════════════════════════ */
 main > .section.category-hero-container {
-  border-bottom: 1px solid var(--border-color);
-  background: linear-gradient(120deg, #f5f7fa 0%, #fff 72%);
+  padding: 1.25rem clamp(1rem, 3vw, 2rem) 0;
+  border: 0;
+  background: #fff;
 }
 
 .category-hero-container .category-hero {
-  width: min(100% - 3rem, 1440px);
-  margin: 0 auto;
-  padding: 1.5rem 0;
+  width: min(100%, 1440px);
+  margin: 1rem auto 0;
+  padding: 1.75rem clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid var(--color-border);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 12px;
+  background: linear-gradient(115deg, #f3f6f9 0%, #fff 100%);
+  box-shadow: 0 4px 18px var(--color-shadow);
 }
 
 .category-hero-container .category-hero h1 {
   margin: 0;
-  color: var(--color-text);
+  color: var(--dark-color);
   font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 800;
   line-height: 1.1;
 }
 
 .category-hero-container .category-hero p {
   max-width: none;
   margin: 0.75rem 0 0;
-  color: var(--color-text-light);
+  color: #52606d;
   font-size: clamp(1rem, 1.5vw, 1.15rem);
+  line-height: 1.5;
   white-space: nowrap;
 }
 
@@ -552,8 +560,12 @@ main > .section.product-teaser-container {
 
 @media (width <= 760px) {
   .category-hero-container .category-hero {
-    width: calc(100% - 2rem);
-    padding: 1.25rem 0;
+    margin-top: 0.75rem;
+    padding: 1.5rem 1.25rem;
+  }
+
+  main > .section.category-hero-container {
+    padding-top: 1rem;
   }
 
   main > .section.product-teaser-container {
@@ -573,6 +585,10 @@ main > .section.product-teaser-container {
 }
 
 @media (width <= 420px) {
+  .category-hero-container .category-hero {
+    padding: 1.25rem 1rem;
+  }
+
   .product-teaser-container .product-teaser-grid {
     gap: 0.625rem;
   }
