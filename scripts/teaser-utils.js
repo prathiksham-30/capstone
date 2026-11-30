@@ -40,7 +40,6 @@ export function renderProductCard(product) {
           alt="${product.title}"
           loading="lazy"
           decoding="async"
-          onerror="this.onerror=null;this.src='https://placehold.co/400x400/f0f0f0/999?text=Image+Not+Found'"
         >
         ${badge}
         ${product.stock < 10 ? `<span class="product-teaser-stock">Only ${product.stock} left</span>` : ''}
@@ -65,6 +64,11 @@ export function renderProductCard(product) {
       <button class="product-teaser-cta" data-id="${product.id}">Add to Cart</button>
     </div>
   `;
+
+  const image = card.querySelector('.product-teaser-image img');
+  image.addEventListener('error', () => {
+    image.src = 'https://placehold.co/400x400/f0f0f0/999?text=Image+Not+Found';
+  }, { once: true });
 
   card.querySelector('.product-teaser-cta').addEventListener('click', (e) => {
     e.preventDefault();
