@@ -1,6 +1,7 @@
 import { fetchProductsByCategory, fetchProductsByApiCategory } from '../../scripts/api.js';
 import { addItem } from '../../scripts/cart.js';
 import { formatPriceInINR } from '../../scripts/currency.js';
+import { createProductSortSelect, sortProducts } from '../../scripts/teaser-utils.js';
 
 // ✅ Added gadgets and groceries
 const SHOPEDGE_CATEGORIES = ['all', 'shoes', 'clothing', 'accessories', 'gadgets', 'beauty', 'home-living', 'groceries'];
@@ -139,8 +140,6 @@ export default async function decorate(block) {
     ));
   }
 
-  products = products.slice(0, limit);
-
   if (!products.length) {
     block.innerHTML = `<p class="product-teaser-empty">No products found${tagFilter ? ` for "${tagFilter}"` : ''}.</p>`;
     return;
@@ -148,9 +147,34 @@ export default async function decorate(block) {
 
   const grid = document.createElement('div');
   grid.className = 'product-teaser-grid';
-  block.classList.add('product-teaser-listing');
-  products.forEach((p) => grid.append(renderCard(p, resolvedCategory)));
+  const isCategoryListing = window.location.pathname.startsWith('/category/');
+  const renderProducts = (sortBy) => {
+    const visibleProducts = sortProducts(products, sortBy).slice(0, limit);
+    grid.replaceChildren(
+      ...visibleProducts.map((product) => renderCard(product, resolvedCategory)),
+    );
+  };
 
   block.innerHTML = '';
-  block.append(grid);
+  if (isCategoryListing) {
+    block.classList.add('product-teaser-listing');
+    const toolbar = document.createElement('div');
+    toolbar.className = 'product-teaser-toolbar';
+
+    const count = document.createElement('p');
+    count.className = 'product-teaser-count';
+    count.textContent = `Showing ${Math.min(products.length, limit)} products`;
+
+    const sort = createProductSortSelect('Sort products');
+    sort.addEventListener('change', () => renderProducts(sort.value));
+    toolbar.append(count, sort);
+
+    renderProducts(sort.value);
+    block.append(toolbar, grid);
+  } else {
+    grid.replaceChildren(
+      ...products.slice(0, limit).map((product) => renderCard(product, resolvedCategory)),
+    );
+    block.append(grid);
+  }
 }

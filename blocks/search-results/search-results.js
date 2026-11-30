@@ -1,5 +1,10 @@
 import { searchProducts } from '../../scripts/api.js';
-import { loadProductTeaserStyles, renderProductCard } from '../../scripts/teaser-utils.js';
+import {
+  createProductSortSelect,
+  loadProductTeaserStyles,
+  renderProductCard,
+  sortProducts,
+} from '../../scripts/teaser-utils.js';
 
 function renderSearchHeader(query, count) {
   const header = document.createElement('div');
@@ -14,21 +19,8 @@ function renderSearchHeader(query, count) {
   queryLabel.textContent = `for “${query}”`;
   countLabel.append(resultCount, queryLabel);
 
-  const sort = document.createElement('select');
-  sort.className = 'search-sort';
+  const sort = createProductSortSelect('Sort search results', 'search-sort');
   sort.id = 'search-sort';
-  sort.setAttribute('aria-label', 'Sort search results');
-  [
-    ['relevance', 'Sort: Relevance'],
-    ['price-asc', 'Price: Low to High'],
-    ['price-desc', 'Price: High to Low'],
-    ['rating', 'Top Rated'],
-  ].forEach(([value, label]) => {
-    const option = document.createElement('option');
-    option.value = value;
-    option.textContent = label;
-    sort.append(option);
-  });
 
   header.append(countLabel, sort);
   return { header, sort };
@@ -42,14 +34,6 @@ function renderPlaceholder(resultsArea) {
       <p>Search products, brands, or categories to find your next favorite.</p>
     </div>
   `;
-}
-
-function sortProducts(products, sortBy) {
-  const sorted = [...products];
-  if (sortBy === 'price-asc') sorted.sort((a, b) => a.price - b.price);
-  else if (sortBy === 'price-desc') sorted.sort((a, b) => b.price - a.price);
-  else if (sortBy === 'rating') sorted.sort((a, b) => b.rating - a.rating);
-  return sorted;
 }
 
 export default async function decorate(block) {

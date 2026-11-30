@@ -4,11 +4,39 @@ import { formatPriceInINR } from './currency.js';
 
 let productTeaserStylesPromise;
 
+const productSortOptions = [
+  ['relevance', 'Sort: Relevance'],
+  ['price-asc', 'Price: Low to High'],
+  ['price-desc', 'Price: High to Low'],
+  ['rating', 'Top Rated'],
+];
+
 export function loadProductTeaserStyles() {
   if (!productTeaserStylesPromise) {
     productTeaserStylesPromise = loadCSS(`${window.hlx.codeBasePath}/blocks/product-teaser/product-teaser.css`);
   }
   return productTeaserStylesPromise;
+}
+
+export function createProductSortSelect(label, className = 'product-teaser-sort') {
+  const select = document.createElement('select');
+  select.className = className;
+  select.setAttribute('aria-label', label);
+  productSortOptions.forEach(([value, optionLabel]) => {
+    const option = document.createElement('option');
+    option.value = value;
+    option.textContent = optionLabel;
+    select.append(option);
+  });
+  return select;
+}
+
+export function sortProducts(products, sortBy) {
+  const sorted = [...products];
+  if (sortBy === 'price-asc') sorted.sort((a, b) => a.price - b.price);
+  else if (sortBy === 'price-desc') sorted.sort((a, b) => b.price - a.price);
+  else if (sortBy === 'rating') sorted.sort((a, b) => b.rating - a.rating);
+  return sorted;
 }
 
 export function renderProductCard(product) {
