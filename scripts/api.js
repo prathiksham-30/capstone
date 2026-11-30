@@ -75,14 +75,10 @@ export async function fetchProductsByIds(ids) {
 }
 
 export async function searchProducts(query, limit = 20) {
-  try {
-    const resp = await fetch(`${BASE_URL}/products/search?q=${encodeURIComponent(query)}&limit=${limit}`);
-    if (!resp.ok) return [];
-    const data = await resp.json();
-    return data.products;
-  } catch {
-    return [];
-  }
+  const resp = await fetch(`${BASE_URL}/products/search?q=${encodeURIComponent(query)}&limit=${limit}`);
+  if (!resp.ok) throw new Error(`Product search failed (${resp.status})`);
+  const data = await resp.json();
+  return Array.isArray(data.products) ? data.products : [];
 }
 
 export async function fetchFeaturedProducts(limit = 4) {

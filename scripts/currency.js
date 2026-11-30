@@ -13,8 +13,12 @@ export function convertUsdToInr(amountInUsd) {
   return amount * USD_TO_INR_RATE;
 }
 
+export function formatAmountInINR(amountInINR) {
+  const amount = Number(amountInINR);
+  if (!Number.isFinite(amount)) return '—';
+  return inrFormatter.format(amount);
+}
+
 export function formatPriceInINR(amountInUsd) {
-  const amountInInr = convertUsdToInr(amountInUsd);
-  if (!Number.isFinite(amountInInr)) return '—';
-  return inrFormatter.format(amountInInr);
+  return formatAmountInINR(convertUsdToInr(amountInUsd));
 }

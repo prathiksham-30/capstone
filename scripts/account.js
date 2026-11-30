@@ -1,3 +1,5 @@
+import { convertUsdToInr, formatAmountInINR } from './currency.js';
+
 const PROFILE_KEY = 'shopedge-profile';
 const ORDERS_KEY = 'shopedge-orders';
 
@@ -91,6 +93,27 @@ export function getOrders() {
  */
 export function getOrderCount() {
   return getOrders().length;
+}
+
+export function getOrderAmountInINR(order, amount = order.total) {
+  const value = Number(amount);
+  if (!Number.isFinite(value)) return NaN;
+  return order.currency === 'INR' ? value : convertUsdToInr(value);
+}
+
+export function formatOrderAmount(order, amount = order.total) {
+  return formatAmountInINR(getOrderAmountInINR(order, amount));
+}
+
+export function getOrderItemsCount(order) {
+  if (order.itemsCount !== undefined && order.itemsCount !== null && order.itemsCount !== '') {
+    const count = Number(order.itemsCount);
+    if (Number.isFinite(count)) return count;
+  }
+  return (order.items || []).reduce((count, item) => {
+    const quantity = Number(item.qty);
+    return count + (Number.isFinite(quantity) && quantity > 0 ? quantity : 1);
+  }, 0);
 }
 
 /**
