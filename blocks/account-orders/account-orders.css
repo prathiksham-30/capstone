@@ -1,0 +1,232 @@
+.account-orders-inner {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.account-orders-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.account-orders-header h1 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #1a1a2e;
+  margin: 0;
+}
+
+.account-orders-back {
+  color: #e94560;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.account-orders-back:hover { opacity: 0.75; }
+
+.account-orders-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #aaa;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  font-size: 1rem;
+}
+
+.account-orders-btn {
+  background: #e94560;
+  color: white !important;
+  padding: 0.75rem 2rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  transition: background 0.2s;
+}
+
+.account-orders-btn:hover { background: #c73652; }
+
+/* Orders list */
+.account-orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+/* Order card */
+.account-order-card {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  overflow: hidden;
+  transition: box-shadow 0.2s;
+}
+
+.account-order-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+
+.account-order-summary {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 1.25rem;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+}
+
+.account-order-id {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  font-family: monospace;
+  margin: 0;
+}
+
+.account-order-date {
+  font-size: 0.75rem;
+  color: #aaa;
+  margin: 0.1rem 0 0;
+}
+
+.account-order-meta {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.account-order-status {
+  color: white;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.account-order-items {
+  font-size: 0.82rem;
+  color: #aaa;
+  margin: 0;
+}
+
+.account-order-total {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #e94560;
+  margin: 0;
+}
+
+.account-order-toggle {
+  background: none;
+  border: 1.5px solid #e0e0e0;
+  color: #666;
+  padding: 0.4rem 0.9rem;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.account-order-toggle:hover { border-color: #e94560; color: #e94560; }
+
+/* Order items detail */
+.account-order-items-detail {
+  border-top: 1px solid #f0f0f0;
+  padding: 1rem 1.5rem;
+  background: #fafafa;
+}
+
+.account-order-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.account-order-item {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.account-order-item-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  overflow: hidden;
+  display: block;
+  background: #f0f0f0;
+}
+
+.account-order-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.account-order-item-name {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1a1a2e;
+  text-decoration: none;
+  display: block;
+  transition: color 0.2s;
+}
+
+.account-order-item-name:hover { color: #e94560; }
+
+.account-order-item-price {
+  font-size: 0.75rem;
+  color: #aaa;
+  margin: 0.1rem 0 0;
+}
+
+.account-order-item-total {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #e94560;
+  margin: 0;
+}
+
+.account-order-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.account-order-btn-reorder {
+  background: #1a1a2e;
+  color: white !important;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background 0.2s;
+}
+
+.account-order-btn-reorder:hover { background: #e94560; }
+
+.account-order-no-items {
+  font-size: 0.82rem;
+  color: #aaa;
+  text-align: center;
+  padding: 1rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .account-order-summary {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .account-order-meta { flex-wrap: wrap; gap: 0.5rem; }
+}
