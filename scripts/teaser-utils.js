@@ -1,5 +1,6 @@
 import { addToCart } from './api.js';
 import { loadCSS } from './aem.js';
+import { formatPriceInINR } from './currency.js';
 
 let productTeaserStylesPromise;
 
@@ -49,8 +50,8 @@ export function renderProductCard(product) {
         <h3 class="product-teaser-title">${product.title}</h3>
         <p class="product-teaser-desc">${product.description.slice(0, 80)}...</p>
         <div class="product-teaser-pricing">
-          <span class="product-teaser-price">$${product.price}</span>
-          ${originalPrice ? `<span class="product-teaser-original">$${originalPrice}</span>` : ''}
+          <span class="product-teaser-price">${formatPriceInINR(product.price)}</span>
+          ${originalPrice ? `<span class="product-teaser-original">${formatPriceInINR(originalPrice)}</span>` : ''}
           ${discount > 0 ? `<span class="product-teaser-discount">${discount}% off</span>` : ''}
         </div>
         <div class="product-teaser-rating">

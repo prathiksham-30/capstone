@@ -1,5 +1,6 @@
 import { fetchProductById } from '../../scripts/api.js';
 import { addItem } from '../../scripts/cart.js';
+import { formatPriceInINR } from '../../scripts/currency.js';
 
 function getProductId(block) {
   // 1. Check ?id= query param
@@ -98,9 +99,9 @@ export default async function decorate(block) {
           <span class="pdp-reviews">(${product.reviews?.length || 0} reviews)</span>
         </div>
         <div class="pdp-pricing">
-          <span class="pdp-price">$${product.price}</span>
+          <span class="pdp-price">${formatPriceInINR(product.price)}</span>
           ${originalPrice ? `
-            <span class="pdp-original">$${originalPrice}</span>
+            <span class="pdp-original">${formatPriceInINR(originalPrice)}</span>
             <span class="pdp-discount">${discount}% off</span>
           ` : ''}
         </div>
@@ -120,10 +121,10 @@ export default async function decorate(block) {
       </div>
       <aside class="pdp-buy-box" aria-label="Purchase options">
         <div class="pdp-buy-price">
-          <span class="pdp-price">$${product.price}</span>
+          <span class="pdp-price">${formatPriceInINR(product.price)}</span>
           ${discount > 0 ? `<span class="pdp-buy-discount">${discount}% off</span>` : ''}
         </div>
-        ${originalPrice ? `<p class="pdp-buy-mrp">List price <span>$${originalPrice}</span></p>` : ''}
+        ${originalPrice ? `<p class="pdp-buy-mrp">List price <span>${formatPriceInINR(originalPrice)}</span></p>` : ''}
         <p class="pdp-delivery">FREE delivery<br><strong>Ships from ShopEdge</strong></p>
         <p class="${product.stock < 10 ? 'pdp-stock-warning' : 'pdp-stock-ok'}">
           ${product.stock > 0 ? 'In Stock' : 'Currently unavailable'}

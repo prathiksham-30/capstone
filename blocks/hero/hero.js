@@ -1,4 +1,5 @@
 import { fetchProductsByApiCategory } from '../../scripts/api.js';
+import { formatPriceInINR } from '../../scripts/currency.js';
 
 function getCategoryTitle(category) {
   const titles = {
@@ -118,7 +119,7 @@ export default async function decorate(block) {
         <h1 class="hero-slide-title">${slide.title.replace('\n', '<br>')}</h1>
         <p class="hero-slide-subtitle">${slide.subtitle}</p>
         ${slide.productBrand ? `<p class="hero-slide-brand">${slide.productBrand}</p>` : ''}
-        ${slide.productPrice ? `<p class="hero-slide-price">From <strong>$${slide.productPrice}</strong></p>` : ''}
+        ${slide.productPrice ? `<p class="hero-slide-price">From <strong>${formatPriceInINR(slide.productPrice)}</strong></p>` : ''}
         <a href="${slide.link}" class="hero-slide-cta">${slide.cta} →</a>
       </div>
       <div class="hero-slide-right">

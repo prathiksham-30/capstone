@@ -2,6 +2,7 @@ import {
   getItems, removeItem, updateQty, getTotals, clearCart,
 } from '../../scripts/cart.js';
 import { fetchProductsByIds } from '../../scripts/api.js';
+import { formatPriceInINR, USD_TO_INR_RATE } from '../../scripts/currency.js';
 
 function escapeHTML(value) {
   return String(value ?? '').replace(/[&<>"']/g, (character) => ({
@@ -84,7 +85,7 @@ function renderCart(block, items) {
                 ${category ? `<p class="cart-item-category">${category.replace(/-/g, ' ')}</p>` : ''}
                 <a href="/product/?id=${encodeURIComponent(item.id)}" class="cart-item-name">${name}</a>
                 <p class="cart-item-sku">SKU: ${displaySku}</p>
-                <p class="cart-item-price">$${price.toFixed(2)} <span>each</span></p>
+                <p class="cart-item-price">${formatPriceInINR(price)} <span>each</span></p>
                 <div class="cart-item-qty">
                   <button class="cart-qty-btn" data-cart-action="decrease" data-sku="${sku}" aria-label="Decrease quantity of ${name}" ${quantity <= 1 ? 'disabled' : ''}>−</button>
                   <span class="cart-qty-value" aria-live="polite">${quantity}</span>
@@ -92,7 +93,7 @@ function renderCart(block, items) {
                 </div>
               </div>
               <div class="cart-item-right">
-                <p class="cart-item-total">$${(price * quantity).toFixed(2)}</p>
+                <p class="cart-item-total">${formatPriceInINR(price * quantity)}</p>
                 <button class="cart-item-remove" data-cart-action="remove" data-sku="${sku}" aria-label="Remove ${name} from cart">
                   <span aria-hidden="true">×</span><span>Remove</span>
                 </button>
@@ -111,28 +112,28 @@ function renderCart(block, items) {
         <div class="cart-summary-rows">
           <div class="cart-summary-row">
             <span>Subtotal</span>
-            <span>$${totals.subtotal}</span>
+            <span>${formatPriceInINR(totals.subtotal)}</span>
           </div>
           <div class="cart-summary-row">
             <span>Shipping</span>
             <span class="${totals.shipping === 'FREE' ? 'cart-free-shipping' : ''}">
-              ${totals.shipping === 'FREE' ? 'Free' : `$${totals.shipping}`}
+              ${totals.shipping === 'FREE' ? 'Free' : formatPriceInINR(totals.shipping)}
             </span>
           </div>
           <div class="cart-shipping-progress">
-            <div class="cart-progress-track" role="progressbar" aria-label="Progress toward free shipping" aria-valuemin="0" aria-valuemax="50" aria-valuenow="${Math.min(subtotal, 50)}">
+            <div class="cart-progress-track" role="progressbar" aria-label="Progress toward free shipping" aria-valuemin="0" aria-valuemax="${50 * USD_TO_INR_RATE}" aria-valuenow="${Math.min(subtotal, 50) * USD_TO_INR_RATE}">
               <span class="cart-progress-fill" style="width: ${shippingProgress}%"></span>
             </div>
             <p class="cart-free-shipping-msg ${totals.shipping === 'FREE' ? 'success' : ''}">
               ${totals.shipping === 'FREE'
     ? 'You unlocked free shipping'
-    : `Add $${amountToFreeShipping} more for free shipping`}
+    : `Add ${formatPriceInINR(amountToFreeShipping)} more for free shipping`}
             </p>
           </div>
           <div class="cart-summary-divider"></div>
           <div class="cart-summary-row cart-summary-total">
             <span>Total</span>
-            <span>$${totals.total}</span>
+            <span>${formatPriceInINR(totals.total)}</span>
           </div>
         </div>
         <a href="/checkout" class="cart-btn-primary">Continue to checkout <span aria-hidden="true">→</span></a>

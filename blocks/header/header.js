@@ -1,6 +1,7 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { getCount, getItems, getTotals } from '../../scripts/cart.js';
 import { fetchProductsByIds } from '../../scripts/api.js';
+import { formatPriceInINR } from '../../scripts/currency.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -115,7 +116,7 @@ function buildMiniCart(navWrapper) {
       <div class="mini-cart-footer">
         <div class="mini-cart-subtotal">
           <span>Subtotal</span>
-          <span class="mini-cart-subtotal-value">$0.00</span>
+          <span class="mini-cart-subtotal-value">${formatPriceInINR(0)}</span>
         </div>
         <a href="/cart" class="mini-cart-btn-primary">View cart</a>
         <a href="/checkout" class="mini-cart-btn-secondary">Checkout <span aria-hidden="true">→</span></a>
@@ -165,7 +166,7 @@ function buildMiniCart(navWrapper) {
 
     if (renderId !== latestRender) return;
     const totals = getTotals(items);
-    subtotalEl.textContent = `$${totals.subtotal}`;
+    subtotalEl.textContent = formatPriceInINR(totals.subtotal);
 
     if (!items.length) {
       itemsEl.innerHTML = `
@@ -193,9 +194,9 @@ function buildMiniCart(navWrapper) {
           </a>
           <div class="mini-cart-item-info">
             <a href="/product/?id=${id}" class="mini-cart-item-name">${name}</a>
-            <p class="mini-cart-item-price">$${price.toFixed(2)} × ${quantity}</p>
+            <p class="mini-cart-item-price">${formatPriceInINR(price)} × ${quantity}</p>
           </div>
-          <p class="mini-cart-item-total">$${(price * quantity).toFixed(2)}</p>
+          <p class="mini-cart-item-total">${formatPriceInINR(price * quantity)}</p>
         </article>
       `;
     }).join('');

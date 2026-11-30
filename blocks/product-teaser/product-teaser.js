@@ -1,5 +1,6 @@
 import { fetchProductsByCategory, fetchProductsByApiCategory } from '../../scripts/api.js';
 import { addItem } from '../../scripts/cart.js';
+import { formatPriceInINR } from '../../scripts/currency.js';
 
 // ✅ Added gadgets and groceries
 const SHOPEDGE_CATEGORIES = ['all', 'shoes', 'clothing', 'accessories', 'gadgets', 'beauty', 'home-living', 'groceries'];
@@ -44,8 +45,8 @@ function renderCard(product, category) {
         </div>
       ` : ''}
       <div class="product-teaser-pricing">
-        <span class="product-teaser-price">$${product.price}</span>
-        ${originalPrice ? `<span class="product-teaser-original">M.R.P. $${originalPrice}</span>` : ''}
+        <span class="product-teaser-price">${formatPriceInINR(product.price)}</span>
+        ${originalPrice ? `<span class="product-teaser-original">M.R.P. ${formatPriceInINR(originalPrice)}</span>` : ''}
       </div>
       <h3 class="product-teaser-title">
         <a href="/product/?id=${product.id}" class="product-teaser-title-link">${product.title}</a>
