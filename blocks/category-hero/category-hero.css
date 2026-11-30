@@ -1,9 +1,8 @@
 .category-hero {
   padding: 1.75rem clamp(1.25rem, 3vw, 2.5rem);
-  border: 1px solid #e8ecf0;
-  border-left: 4px solid #e94560;
+  border: 1px solid #dce6ef;
   border-radius: 12px;
-  background: linear-gradient(115deg, #f3f6f9 0%, #fff 100%);
+  background: linear-gradient(120deg, #eaf1f7 0%, #f5f8fb 70%, #fff 100%);
 }
 
 .category-hero .default-content-wrapper {
