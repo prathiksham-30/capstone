@@ -96,36 +96,46 @@ async function enrichItems(items) {
 function renderConfirmed(block, orderId) {
   block.innerHTML = `
     <div class="checkout-confirmed">
-      <div class="checkout-confirmed-icon" aria-hidden="true">✓</div>
-      <p class="checkout-eyebrow">ORDER CONFIRMED</p>
-      <h1 class="checkout-confirmed-title">Thank you for your order!</h1>
-      <p class="checkout-confirmed-subtitle">We’ve received your order and will get it ready soon.</p>
-      <div class="checkout-confirmed-order">
-        <p class="checkout-confirmed-order-label">Your order number</p>
-        <p class="checkout-confirmed-order-id">${escapeHTML(orderId)}</p>
-      </div>
+      <section class="checkout-confirmed-hero" aria-labelledby="checkout-confirmed-title">
+        <div class="checkout-confirmed-copy">
+          <p class="checkout-confirmed-status"><span aria-hidden="true">✓</span> Order placed successfully</p>
+          <h1 id="checkout-confirmed-title" class="checkout-confirmed-title">Thank you for your order!</h1>
+          <p class="checkout-confirmed-subtitle">We’ve received your order and will get it ready soon.</p>
+        </div>
+        <div class="checkout-confirmed-order">
+          <p class="checkout-confirmed-order-label">Your order number</p>
+          <p class="checkout-confirmed-order-id">${escapeHTML(orderId)}</p>
+          <p class="checkout-confirmed-order-hint">Keep this number for your reference</p>
+        </div>
+      </section>
       <section class="checkout-confirmed-steps" aria-labelledby="confirmed-next-title">
-        <h2 id="confirmed-next-title">What happens next</h2>
+        <div class="checkout-confirmed-steps-heading">
+          <div>
+            <p class="checkout-eyebrow">YOUR ORDER JOURNEY</p>
+            <h2 id="confirmed-next-title">What happens next?</h2>
+          </div>
+          <p class="checkout-confirmed-delivery"><span>Estimated delivery</span><strong>3–5 business days</strong></p>
+        </div>
         <ol class="checkout-steps-list">
-          <li class="checkout-step">
+          <li class="checkout-step checkout-step-complete">
             <span class="checkout-step-num">1</span>
             <div>
-              <strong>We confirm your order</strong>
-              <p>Your order details are saved in your account on this device.</p>
+              <strong>Order confirmed</strong>
+              <p>Your order details are saved on this device.</p>
             </div>
           </li>
-          <li class="checkout-step">
+          <li class="checkout-step checkout-step-current" aria-current="step">
             <span class="checkout-step-num">2</span>
             <div>
               <strong>We prepare your items</strong>
-              <p>Your items will be packed within 1–2 business days.</p>
+              <p>Your items are being prepared for dispatch.</p>
             </div>
           </li>
           <li class="checkout-step">
             <span class="checkout-step-num">3</span>
             <div>
-              <strong>Your order is on its way</strong>
-              <p>Estimated delivery is 3–5 business days.</p>
+              <strong>On its way to you</strong>
+              <p>We’ll share updates as your order moves.</p>
             </div>
           </li>
         </ol>
@@ -134,7 +144,7 @@ function renderConfirmed(block, orderId) {
         <a href="/category/all" class="checkout-btn-primary">Continue shopping</a>
         <a href="/account" class="checkout-btn-secondary">View my account</a>
       </div>
-      <p class="checkout-demo-note">Demo order only — no payment was processed.</p>
+      <p class="checkout-demo-note"><span aria-hidden="true">ⓘ</span> Demo order only — no payment was processed.</p>
     </div>
   `;
 }

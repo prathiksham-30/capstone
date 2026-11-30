@@ -673,6 +673,7 @@ header nav {
   text-decoration: none;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .header .mini-cart-item-name:hover {
