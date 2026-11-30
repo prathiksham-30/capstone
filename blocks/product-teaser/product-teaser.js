@@ -1,4 +1,5 @@
 import { fetchProductsByCategory, fetchProductsByApiCategory } from '../../scripts/api.js';
+import { addItem } from '../../scripts/cart.js';
 
 // ✅ Added gadgets and groceries
 const SHOPEDGE_CATEGORIES = ['all', 'shoes', 'clothing', 'accessories', 'gadgets', 'beauty', 'home-living', 'groceries'];
@@ -64,12 +65,7 @@ function renderCard(product, category) {
   const originalAriaLabel = addToCartButton.getAttribute('aria-label');
   addToCartButton.addEventListener('click', (e) => {
     e.preventDefault();
-    const cart = JSON.parse(localStorage.getItem('shopedge-cart') || '[]');
-    const existing = cart.find((item) => item.id === product.id);
-    if (existing) existing.qty += 1;
-    else cart.push({ id: product.id, qty: 1 });
-    localStorage.setItem('shopedge-cart', JSON.stringify(cart));
-    window.dispatchEvent(new Event('cart-updated'));
+    addItem(product, 1);
     const btn = e.target;
     btn.textContent = '✓';
     btn.classList.add('added');

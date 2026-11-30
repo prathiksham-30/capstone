@@ -1,5 +1,9 @@
 const CART_KEY = 'shopedge-cart';
 
+function getItemSku(item) {
+  return item.sku || `SE-${item.id}`;
+}
+
 /**
  * Get all cart items with full details
  */
@@ -26,13 +30,16 @@ function saveCart(cart) {
  */
 export function addItem(product, qty = 1) {
   const cart = getItems();
-  const existing = cart.find((i) => i.sku === (product.sku || `SE-${product.id}`));
+  const sku = product.sku || `SE-${product.id}`;
+  const existing = cart.find(
+    (item) => String(item.id) === String(product.id) || getItemSku(item) === sku,
+  );
   if (existing) {
-    existing.qty += qty;
+    existing.qty = (Number(existing.qty) || 0) + qty;
   } else {
     cart.push({
       id: product.id,
-      sku: product.sku || `SE-${product.id}`,
+      sku,
       name: product.title || product.name,
       price: product.price,
       image: product.thumbnail || product.image,
@@ -47,7 +54,7 @@ export function addItem(product, qty = 1) {
  * Remove item from cart by SKU
  */
 export function removeItem(sku) {
-  const cart = getItems().filter((i) => i.sku !== sku);
+  const cart = getItems().filter((item) => getItemSku(item) !== sku);
   saveCart(cart);
 }
 
@@ -56,7 +63,7 @@ export function removeItem(sku) {
  */
 export function updateQty(sku, qty) {
   const cart = getItems();
-  const item = cart.find((i) => i.sku === sku);
+  const item = cart.find((entry) => getItemSku(entry) === sku);
   if (item) {
     if (qty <= 0) {
       removeItem(sku);
@@ -77,11 +84,13 @@ export function clearCart() {
 /**
  * Get cart totals
  */
-export function getTotals() {
-  const items = getItems();
-  const subtotal = items.reduce((sum, i) => sum + i.price * i.qty, 0);
-  const itemCount = items.reduce((sum, i) => sum + i.qty, 0);
-  const shipping = subtotal > 50 ? 0 : 9.99;
+export function getTotals(items = getItems()) {
+  const subtotal = items.reduce(
+    (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 0),
+    0,
+  );
+  const itemCount = items.reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
+  const shipping = subtotal >= 50 ? 0 : 9.99;
   const total = subtotal + shipping;
   return {
     subtotal: subtotal.toFixed(2),
@@ -95,5 +104,5 @@ export function getTotals() {
  * Get item count for badge
  */
 export function getCount() {
-  return getItems().reduce((sum, i) => sum + i.qty, 0);
+  return getItems().reduce((sum, item) => sum + (Number(item.qty) || 0), 0);
 }
