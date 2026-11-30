@@ -1,4 +1,5 @@
 import { fetchProductById } from '../../scripts/api.js';
+import { addItem } from '../../scripts/cart.js';
 
 function getProductId(block) {
   // 1. Check ?id= query param
@@ -166,12 +167,7 @@ export default async function decorate(block) {
 
   // Add to cart
   block.querySelector('#pdp-add-cart').addEventListener('click', () => {
-    const cart = JSON.parse(localStorage.getItem('shopedge-cart') || '[]');
-    const existing = cart.find((i) => i.id === product.id);
-    if (existing) existing.qty += qty;
-    else cart.push({ id: product.id, qty });
-    localStorage.setItem('shopedge-cart', JSON.stringify(cart));
-    window.dispatchEvent(new Event('cart-updated'));
+    addItem(product, qty);
     const btn = block.querySelector('#pdp-add-cart');
     btn.textContent = 'Added to Cart ✓';
     btn.classList.add('added');
@@ -183,12 +179,7 @@ export default async function decorate(block) {
 
   // Buy now
   block.querySelector('#pdp-buy-now').addEventListener('click', () => {
-    const cart = JSON.parse(localStorage.getItem('shopedge-cart') || '[]');
-    const existing = cart.find((i) => i.id === product.id);
-    if (existing) existing.qty += qty;
-    else cart.push({ id: product.id, qty });
-    localStorage.setItem('shopedge-cart', JSON.stringify(cart));
-    window.dispatchEvent(new Event('cart-updated'));
+    addItem(product, qty);
     window.location.href = '/cart';
   });
 

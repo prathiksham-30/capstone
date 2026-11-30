@@ -1,3 +1,5 @@
+import { addItem } from './cart.js';
+
 const BASE_URL = 'https://dummyjson.com';
 
 // ShopEdge → DummyJSON category mapping
@@ -109,15 +111,7 @@ export async function getCartWithDetails() {
 }
 
 export function addToCart(product, qty = 1) {
-  const cart = JSON.parse(localStorage.getItem('shopedge-cart') || '[]');
-  const existing = cart.find((item) => item.id === product.id);
-  if (existing) {
-    existing.qty += qty;
-  } else {
-    cart.push({ id: product.id, qty });
-  }
-  localStorage.setItem('shopedge-cart', JSON.stringify(cart));
-  window.dispatchEvent(new Event('cart-updated'));
+  addItem(product, qty);
 }
 
 export function removeFromCart(productId) {

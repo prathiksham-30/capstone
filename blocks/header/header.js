@@ -1,4 +1,5 @@
 import { getMetadata } from '../../scripts/aem.js';
+import { getCount } from '../../scripts/cart.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -69,12 +70,11 @@ function closeOnEscape(e) {
 }
 
 function updateCartCount() {
-  const cart = JSON.parse(localStorage.getItem('shopedge-cart') || '[]');
   const countEl = document.querySelector('[data-cart-count]');
   if (countEl) {
-    const total = cart.reduce((sum, item) => sum + (item.qty || 1), 0);
-    countEl.textContent = total;
-    countEl.dataset.cartCount = total;
+    const count = getCount();
+    countEl.textContent = count;
+    countEl.dataset.cartCount = count;
   }
 }
 
