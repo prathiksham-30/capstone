@@ -20,7 +20,7 @@ function renderCard(product, category) {
   const categoryPath = encodeURIComponent(category);
   card.innerHTML = `
     <div class="product-teaser-image">
-      <a href="/product/index?id=${product.id}" class="product-teaser-image-link">
+      <a href="/product/?id=${product.id}" class="product-teaser-image-link">
         <img
           src="${product.thumbnail}"
           alt="${product.title}"
@@ -47,7 +47,7 @@ function renderCard(product, category) {
         ${originalPrice ? `<span class="product-teaser-original">M.R.P. $${originalPrice}</span>` : ''}
       </div>
       <h3 class="product-teaser-title">
-        <a href="/product/index?id=${product.id}" class="product-teaser-title-link">${product.title}</a>
+        <a href="/product/?id=${product.id}" class="product-teaser-title-link">${product.title}</a>
       </h3>
       <div class="product-teaser-rating">
         <span class="product-teaser-rating-value">${(product.rating || 0).toFixed(1)}</span>

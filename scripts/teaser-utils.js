@@ -32,7 +32,7 @@ export function renderProductCard(product) {
   if (discount > 10) badge = `<span class="product-teaser-badge">-${discount}%</span>`;
 
   card.innerHTML = `
-    <a href="/product/index?id=${product.id}" class="product-teaser-link">
+    <a href="/product/?id=${product.id}" class="product-teaser-link">
       <div class="product-teaser-image">
         <img
           src="${imgSrc}"
@@ -60,7 +60,7 @@ export function renderProductCard(product) {
       </div>
     </a>
     <div class="product-teaser-actions">
-      <a href="/product/index?id=${product.id}" class="product-teaser-view">View Details</a>
+      <a href="/product/?id=${product.id}" class="product-teaser-view">View Details</a>
       <button class="product-teaser-cta" data-id="${product.id}">Add to Cart</button>
     </div>
   `;

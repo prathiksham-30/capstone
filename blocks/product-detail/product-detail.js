@@ -54,26 +54,31 @@ export default async function decorate(block) {
     .map((s) => s.trim())
     .filter((s) => s.length > 10)
     .slice(0, 5);
+  const stockMarkup = product.stock < 10
+    ? `<p class="pdp-stock-warning">⚠️ Only ${product.stock} left in stock!</p>`
+    : `<p class="pdp-stock-ok">✅ In Stock (${product.stock} available)</p>`;
 
   block.innerHTML = '';
   block.innerHTML = `
     <div class="pdp-inner">
       <div class="pdp-image-col">
-        <div class="pdp-main-image">
-          <img
-            src="${product.images?.[0] || product.thumbnail}"
-            alt="${product.title}"
-            id="pdp-main-img"
-            loading="eager"
-          >
-          ${discount > 0 ? `<span class="pdp-badge">-${discount}%</span>` : ''}
-        </div>
-        <div class="pdp-thumbnails">
-          ${(product.images || [product.thumbnail]).slice(0, 5).map((img, i) => `
-            <button class="pdp-thumb${i === 0 ? ' active' : ''}" data-src="${img}">
-              <img src="${img}" alt="${product.title} ${i + 1}" loading="lazy">
-            </button>
-          `).join('')}
+        <div class="pdp-media">
+          <div class="pdp-thumbnails">
+            ${(product.images || [product.thumbnail]).slice(0, 5).map((img, i) => `
+              <button class="pdp-thumb${i === 0 ? ' active' : ''}" data-src="${img}" aria-label="View image ${i + 1}">
+                <img src="${img}" alt="${product.title} ${i + 1}" loading="lazy">
+              </button>
+            `).join('')}
+          </div>
+          <div class="pdp-main-image">
+            <img
+              src="${product.images?.[0] || product.thumbnail}"
+              alt="${product.title}"
+              id="pdp-main-img"
+              loading="eager"
+            >
+            ${discount > 0 ? `<span class="pdp-badge">-${discount}% off</span>` : ''}
+          </div>
         </div>
       </div>
       <div class="pdp-info-col">
@@ -98,10 +103,7 @@ export default async function decorate(block) {
             <span class="pdp-discount">${discount}% off</span>
           ` : ''}
         </div>
-        ${product.stock < 10
-          ? `<p class="pdp-stock-warning">⚠️ Only ${product.stock} left in stock!</p>`
-          : `<p class="pdp-stock-ok">✅ In Stock (${product.stock} available)</p>`
-        }
+        ${stockMarkup}
         <p class="pdp-description">${product.description}</p>
         <div class="pdp-features">
           <h3>Key Features</h3>
@@ -109,21 +111,36 @@ export default async function decorate(block) {
             ${features.map((f) => `<li>${f}</li>`).join('')}
           </ul>
         </div>
-        <div class="pdp-quantity">
-          <button class="pdp-qty-btn" id="pdp-qty-minus">−</button>
-          <span class="pdp-qty-value" id="pdp-qty">1</span>
-          <button class="pdp-qty-btn" id="pdp-qty-plus">+</button>
-        </div>
-        <div class="pdp-actions">
-          <button class="pdp-add-cart" id="pdp-add-cart">Add to Cart</button>
-          <button class="pdp-buy-now" id="pdp-buy-now">Buy Now</button>
-        </div>
         <div class="pdp-meta">
           <p><strong>SKU:</strong> ${product.sku || `SE-${product.id}`}</p>
           <p><strong>Category:</strong> <a href="/category/${product.category}">${product.category.replace(/-/g, ' ')}</a></p>
           ${product.brand ? `<p><strong>Brand:</strong> ${product.brand}</p>` : ''}
         </div>
       </div>
+      <aside class="pdp-buy-box" aria-label="Purchase options">
+        <div class="pdp-buy-price">
+          <span class="pdp-price">$${product.price}</span>
+          ${discount > 0 ? `<span class="pdp-buy-discount">${discount}% off</span>` : ''}
+        </div>
+        ${originalPrice ? `<p class="pdp-buy-mrp">List price <span>$${originalPrice}</span></p>` : ''}
+        <p class="pdp-delivery">FREE delivery<br><strong>Ships from ShopEdge</strong></p>
+        <p class="${product.stock < 10 ? 'pdp-stock-warning' : 'pdp-stock-ok'}">
+          ${product.stock > 0 ? 'In Stock' : 'Currently unavailable'}
+        </p>
+        <div class="pdp-quantity">
+          <label for="pdp-qty">Quantity</label>
+          <div class="pdp-quantity-control">
+            <button class="pdp-qty-btn" id="pdp-qty-minus" aria-label="Decrease quantity">−</button>
+            <span class="pdp-qty-value" id="pdp-qty">1</span>
+            <button class="pdp-qty-btn" id="pdp-qty-plus" aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+        <div class="pdp-actions">
+          <button class="pdp-add-cart" id="pdp-add-cart">Add to Cart</button>
+          <button class="pdp-buy-now" id="pdp-buy-now">Buy Now</button>
+        </div>
+        <p class="pdp-secure">🔒 Secure transaction</p>
+      </aside>
     </div>
   `;
 
@@ -141,10 +158,10 @@ export default async function decorate(block) {
   let qty = 1;
   const qtyEl = block.querySelector('#pdp-qty');
   block.querySelector('#pdp-qty-minus').addEventListener('click', () => {
-    if (qty > 1) { qty--; qtyEl.textContent = qty; }
+    if (qty > 1) { qty -= 1; qtyEl.textContent = qty; }
   });
   block.querySelector('#pdp-qty-plus').addEventListener('click', () => {
-    if (qty < product.stock) { qty++; qtyEl.textContent = qty; }
+    if (qty < product.stock) { qty += 1; qtyEl.textContent = qty; }
   });
 
   // Add to cart
@@ -176,5 +193,5 @@ export default async function decorate(block) {
   });
 
   // Store product data for other blocks
-  window.__pdpProduct = product;
+  Reflect.set(window, '__pdpProduct', product);
 }
