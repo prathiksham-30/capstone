@@ -1,5 +1,6 @@
 import { getMetadata } from '../../scripts/aem.js';
-import { getCount } from '../../scripts/cart.js';
+import { getCount, getItems, getTotals } from '../../scripts/cart.js';
+import { fetchProductsByIds } from '../../scripts/api.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -57,15 +58,17 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
 function closeOnEscape(e) {
   if (e.code === 'Escape') {
     const nav = document.getElementById('nav');
-    const navSections = nav.querySelector('.nav-sections');
-    const expanded = navSections.querySelector('[aria-expanded="true"]');
+    const navSections = nav?.querySelector('.nav-sections');
+    const expanded = navSections?.querySelector('[aria-expanded="true"]');
     if (expanded && isDesktop.matches) {
       expanded.setAttribute('aria-expanded', 'false');
       expanded.focus();
-    } else if (!isDesktop.matches) {
+    } else if (nav && navSections && !isDesktop.matches) {
       toggleMenu(nav, navSections, false);
       nav.querySelector('button').focus();
     }
+    document.querySelector('.mini-cart')?.classList.remove('open');
+    document.querySelector('.nav-cart-icon')?.setAttribute('aria-expanded', 'false');
   }
 }
 
@@ -76,6 +79,153 @@ function updateCartCount() {
     countEl.textContent = count;
     countEl.dataset.cartCount = count;
   }
+}
+
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;',
+  }[character]));
+}
+
+function getSafeImageUrl(value) {
+  if (!value) return '';
+  try {
+    const url = new URL(value, window.location.origin);
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : '';
+  } catch {
+    return '';
+  }
+}
+
+function buildMiniCart(navWrapper) {
+  const miniCart = document.createElement('aside');
+  miniCart.className = 'mini-cart';
+  miniCart.setAttribute('aria-label', 'Mini cart');
+  miniCart.innerHTML = `
+    <div class="mini-cart-inner">
+      <div class="mini-cart-header">
+        <h2>Your cart</h2>
+        <button class="mini-cart-close" type="button" aria-label="Close cart">×</button>
+      </div>
+      <div class="mini-cart-items"></div>
+      <div class="mini-cart-footer">
+        <div class="mini-cart-subtotal">
+          <span>Subtotal</span>
+          <span class="mini-cart-subtotal-value">$0.00</span>
+        </div>
+        <a href="/cart" class="mini-cart-btn-primary">View cart</a>
+        <a href="/checkout" class="mini-cart-btn-secondary">Checkout <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  `;
+  navWrapper.append(miniCart);
+
+  const itemsEl = miniCart.querySelector('.mini-cart-items');
+  const subtotalEl = miniCart.querySelector('.mini-cart-subtotal-value');
+  const cartIcon = navWrapper.querySelector('.nav-cart-icon');
+  let latestRender = 0;
+
+  const closeMiniCart = () => {
+    miniCart.classList.remove('open');
+    cartIcon?.setAttribute('aria-expanded', 'false');
+  };
+
+  async function renderMiniCart() {
+    latestRender += 1;
+    const renderId = latestRender;
+    const rawItems = getItems();
+    const missingDetails = rawItems.filter((item) => (
+      !item.name
+      || !item.image
+      || item.price === undefined
+      || item.price === null
+      || !Number.isFinite(Number(item.price))
+    ));
+    let items = rawItems;
+
+    if (missingDetails.length) {
+      const products = await fetchProductsByIds(
+        missingDetails.map((item) => item.id).filter(Boolean),
+      );
+      if (renderId !== latestRender) return;
+      items = rawItems.map((item) => {
+        const product = products.find((entry) => String(entry.id) === String(item.id));
+        return {
+          ...item,
+          name: item.name || product?.title || `Product ${item.id}`,
+          image: item.image || product?.thumbnail || '',
+          price: item.price ?? product?.price ?? 0,
+        };
+      });
+    }
+
+    if (renderId !== latestRender) return;
+    const totals = getTotals(items);
+    subtotalEl.textContent = `$${totals.subtotal}`;
+
+    if (!items.length) {
+      itemsEl.innerHTML = `
+        <div class="mini-cart-empty">
+          <span class="mini-cart-empty-icon" aria-hidden="true">🛒</span>
+          <p class="mini-cart-empty-copy">Your cart is empty</p>
+          <a class="mini-cart-empty-link" href="/category/all">Start shopping <span aria-hidden="true">→</span></a>
+        </div>
+      `;
+      return;
+    }
+
+    itemsEl.innerHTML = [...items].reverse().slice(0, 3).map((item) => {
+      const id = encodeURIComponent(item.id);
+      const name = escapeHTML(item.name || `Product ${item.id}`);
+      const price = Number(item.price) || 0;
+      const quantity = Number(item.qty) || 0;
+      const image = getSafeImageUrl(item.image);
+      return `
+        <article class="mini-cart-item">
+          <a href="/product/?id=${id}" class="mini-cart-item-img" aria-label="View ${name}">
+            ${image
+    ? `<img src="${escapeHTML(image)}" alt="" loading="lazy">`
+    : '<span class="mini-cart-image-placeholder" aria-hidden="true">🛍</span>'}
+          </a>
+          <div class="mini-cart-item-info">
+            <a href="/product/?id=${id}" class="mini-cart-item-name">${name}</a>
+            <p class="mini-cart-item-price">$${price.toFixed(2)} × ${quantity}</p>
+          </div>
+          <p class="mini-cart-item-total">$${(price * quantity).toFixed(2)}</p>
+        </article>
+      `;
+    }).join('');
+
+    if (items.length > 3) {
+      const remaining = items.length - 3;
+      itemsEl.insertAdjacentHTML(
+        'beforeend',
+        `<p class="mini-cart-more">+${remaining} more ${remaining === 1 ? 'item' : 'items'}</p>`,
+      );
+    }
+  }
+
+  cartIcon?.setAttribute('aria-haspopup', 'dialog');
+  cartIcon?.setAttribute('aria-expanded', 'false');
+  cartIcon?.setAttribute('aria-controls', 'mini-cart');
+  miniCart.id = 'mini-cart';
+
+  miniCart.querySelector('.mini-cart-close').addEventListener('click', closeMiniCart);
+  miniCart.addEventListener('click', (event) => event.stopPropagation());
+  document.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element)) return;
+    if (!miniCart.contains(event.target) && !event.target.closest('.nav-cart-icon')) {
+      closeMiniCart();
+    }
+  });
+  window.addEventListener('cart-updated', renderMiniCart);
+  renderMiniCart();
+
+  return miniCart;
 }
 
 async function buildMegaMenu(navSection, label) {
@@ -312,6 +462,16 @@ export default async function decorate(block) {
         link.innerHTML = svg;
       }
     }
+  });
+
+  const miniCart = buildMiniCart(navWrapper);
+  const cartIcon = navWrapper.querySelector('.nav-cart-icon');
+  cartIcon?.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    const isOpen = miniCart.classList.toggle('open');
+    cartIcon.setAttribute('aria-expanded', String(isOpen));
+    toggleAllNavSections(navSections, false);
   });
 
   block.append(navWrapper);
