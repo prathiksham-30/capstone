@@ -99,7 +99,7 @@ export default async function decorate(block) {
         productPrice: product?.price || '',
         productBrand: product?.brand || '',
       };
-    })
+    }),
   );
 
   block.innerHTML = '';
@@ -134,12 +134,12 @@ export default async function decorate(block) {
   const prev = document.createElement('button');
   prev.className = 'hero-arrow hero-arrow-prev';
   prev.setAttribute('aria-label', 'Previous slide');
-  prev.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>`;
+  prev.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>';
 
   const next = document.createElement('button');
   next.className = 'hero-arrow hero-arrow-next';
   next.setAttribute('aria-label', 'Next slide');
-  next.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>`;
+  next.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>';
 
   // Dots
   const dots = document.createElement('div');

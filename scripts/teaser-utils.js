@@ -100,7 +100,7 @@ export function renderProductCard(product) {
 
   card.querySelector('.product-teaser-cta').addEventListener('click', (e) => {
     e.preventDefault();
-    addToCart(product, 1); // ✅ pass full product object
+    addToCart(product, 1);
     const btn = e.target;
     btn.textContent = 'Added ✓';
     btn.classList.add('added');

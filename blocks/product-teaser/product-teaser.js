@@ -3,7 +3,6 @@ import { addItem } from '../../scripts/cart.js';
 import { formatPriceInINR } from '../../scripts/currency.js';
 import { createProductSortSelect, sortProducts } from '../../scripts/teaser-utils.js';
 
-// ✅ Added gadgets and groceries
 const SHOPEDGE_CATEGORIES = ['all', 'shoes', 'clothing', 'accessories', 'gadgets', 'beauty', 'home-living', 'groceries'];
 
 function renderCard(product, category) {

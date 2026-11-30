@@ -31,12 +31,12 @@ export async function fetchProductsByCategory(categorySlug, limit = 12) {
       return data.products;
     }
     const results = await Promise.all(
-      categories.map((cat) =>
+      categories.map((cat) => (
         fetch(`${BASE_URL}/products/category/${cat}`)
           .then((r) => r.json())
           .then((d) => d.products || [])
           .catch(() => [])
-      )
+      )),
     );
     return results.flat().slice(0, limit);
   } catch {
@@ -81,61 +81,6 @@ export async function searchProducts(query, limit = 20) {
   return Array.isArray(data.products) ? data.products : [];
 }
 
-export async function fetchFeaturedProducts(limit = 4) {
-  try {
-    const resp = await fetch(`${BASE_URL}/products?limit=${limit}&skip=0&sortBy=rating&order=desc`);
-    if (!resp.ok) return [];
-    const data = await resp.json();
-    return data.products;
-  } catch {
-    return [];
-  }
-}
-
-export async function getCartWithDetails() {
-  try {
-    const cart = JSON.parse(localStorage.getItem('shopedge-cart') || '[]');
-    if (!cart.length) return [];
-    const products = await fetchProductsByIds(cart.map((item) => item.id));
-    return cart.map((item) => {
-      const product = products.find((p) => p.id === item.id);
-      return { ...item, product };
-    }).filter((item) => item.product);
-  } catch {
-    return [];
-  }
-}
-
 export function addToCart(product, qty = 1) {
   addItem(product, qty);
-}
-
-export function removeFromCart(productId) {
-  const cart = JSON.parse(localStorage.getItem('shopedge-cart') || '[]');
-  localStorage.setItem('shopedge-cart', JSON.stringify(
-    cart.filter((item) => item.id !== productId)
-  ));
-  window.dispatchEvent(new Event('cart-updated'));
-}
-
-export function updateCartQty(productId, qty) {
-  const cart = JSON.parse(localStorage.getItem('shopedge-cart') || '[]');
-  const item = cart.find((i) => i.id === productId);
-  if (item) {
-    item.qty = qty;
-    if (item.qty <= 0) return removeFromCart(productId);
-  }
-  localStorage.setItem('shopedge-cart', JSON.stringify(cart));
-  window.dispatchEvent(new Event('cart-updated'));
-}
-
-export function getCartCount() {
-  const cart = JSON.parse(localStorage.getItem('shopedge-cart') || '[]');
-  return cart.reduce((total, item) => total + item.qty, 0);
-}
-
-export function getCartTotal(cartWithDetails) {
-  return cartWithDetails.reduce(
-    (total, item) => total + item.product.price * item.qty, 0
-  ).toFixed(2);
 }
