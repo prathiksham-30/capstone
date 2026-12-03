@@ -142,6 +142,19 @@ function decorateButtons(main) {
   });
 }
 
+function decorateSectionContent(main) {
+  const wrappers = main.querySelectorAll(
+    ':scope > .section > .default-content-wrapper, :scope > .section > [class$="-wrapper"]',
+  );
+  wrappers.forEach((wrapper) => {
+    wrapper.classList.add('section-content-wrapper');
+    if (wrapper.classList.contains('default-content-wrapper')
+      && wrapper.querySelector(':scope > h2')) {
+      wrapper.classList.add('section-heading-content');
+    }
+  });
+}
+
 /**
  * Decorates the main element.
  * @param {Element} main The main element
@@ -152,6 +165,7 @@ export function decorateMain(main) {
   buildAutoBlocks(main);
   decorateSections(main);
   decorateBlocks(main);
+  decorateSectionContent(main);
   decorateButtons(main);
 }
 

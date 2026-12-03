@@ -397,7 +397,7 @@
   font-size: 0.88rem;
 }
 
-.cart .cart-summary-row > span:last-child {
+.cart .cart-summary-value {
   color: var(--color-cart-text-strong);
   font-weight: 600;
 }
@@ -449,7 +449,7 @@
   font-weight: 700;
 }
 
-.cart .cart-summary-row.cart-summary-total > span:last-child {
+.cart .cart-summary-row.cart-summary-total .cart-summary-value {
   color: var(--color-commerce-ink);
   font-size: 1.15rem;
 }

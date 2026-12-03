@@ -131,7 +131,7 @@ export default function decorate(block) {
               <span class="account-info-label">Email</span>
               <span class="account-info-value">${escapeHTML(profile.email || '—')}</span>
             </div>
-            <div class="account-info-row">
+            <div class="account-info-row account-info-row-no-border">
               <span class="account-info-label">Phone</span>
               <span class="account-info-value">${escapeHTML(profile.phone || '—')}</span>
             </div>
@@ -164,7 +164,7 @@ export default function decorate(block) {
             </div>
             <span class="account-address-default">Default</span>
           </div>
-          <div class="account-info-row">
+          <div class="account-info-row account-info-row-no-border">
             <span class="account-info-label">Address</span>
             <span class="account-info-value">${escapeHTML([
     address.line1,
@@ -178,17 +178,17 @@ export default function decorate(block) {
         <nav class="account-quick-links" aria-label="Quick links">
           <a href="/account/orders" class="account-quick-link">
             <span class="account-quick-link-icon" aria-hidden="true">▣</span>
-            <span><strong>Track your orders</strong><small>Check delivery progress</small></span>
+            <span class="account-quick-link-copy"><strong>Track your orders</strong><small>Check delivery progress</small></span>
             <span class="account-quick-link-arrow" aria-hidden="true">→</span>
           </a>
           <a href="/cart" class="account-quick-link">
             <span class="account-quick-link-icon" aria-hidden="true">🛒</span>
-            <span><strong>View your cart</strong><small>Pick up where you left off</small></span>
+            <span class="account-quick-link-copy"><strong>View your cart</strong><small>Pick up where you left off</small></span>
             <span class="account-quick-link-arrow" aria-hidden="true">→</span>
           </a>
           <a href="/category/all" class="account-quick-link">
             <span class="account-quick-link-icon" aria-hidden="true">⌕</span>
-            <span><strong>Explore products</strong><small>Find something you’ll love</small></span>
+            <span class="account-quick-link-copy"><strong>Explore products</strong><small>Find something you’ll love</small></span>
             <span class="account-quick-link-arrow" aria-hidden="true">→</span>
           </a>
         </nav>

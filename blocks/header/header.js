@@ -102,6 +102,22 @@ function getSafeImageUrl(value) {
   }
 }
 
+function decorateMegaMenuList(list) {
+  list.classList.add('mega-menu-nav-list');
+  list.querySelectorAll('ul').forEach((sublist) => {
+    sublist.classList.add('mega-menu-sublist');
+  });
+  list.querySelectorAll('li').forEach((item) => {
+    item.classList.add('mega-menu-nav-item');
+  });
+  list.querySelectorAll('a').forEach((link) => {
+    link.classList.add('mega-menu-nav-link');
+  });
+  list.querySelectorAll('p').forEach((label) => {
+    label.classList.add('mega-menu-nav-label');
+  });
+}
+
 function buildMiniCart(navWrapper) {
   const miniCart = document.createElement('aside');
   miniCart.className = 'mini-cart';
@@ -244,6 +260,7 @@ async function buildMegaMenu(navSection, label) {
   const navLinksDiv = document.createElement('div');
   navLinksDiv.className = 'mega-menu-nav-links';
   const navList = existingUl.cloneNode(true);
+  decorateMegaMenuList(navList);
   navLinksDiv.append(navList);
   linksCol.append(navLinksDiv);
 
@@ -258,9 +275,14 @@ async function buildMegaMenu(navSection, label) {
       brandSection.className = 'mega-menu-brands';
       brandSection.innerHTML = '<p class="mega-menu-brands-title">Popular Brands</p>';
       const brandList = document.createElement('ul');
+      brandList.className = 'mega-menu-brand-list';
       categoryData.brands.slice(0, 8).forEach((brand) => {
         const li = document.createElement('li');
-        li.innerHTML = `<a href="/category/${apiCategories[0]}?brand=${encodeURIComponent(brand)}">${brand}</a>`;
+        const link = document.createElement('a');
+        link.className = 'mega-menu-brand-link';
+        link.href = `/category/${apiCategories[0]}?brand=${encodeURIComponent(brand)}`;
+        link.textContent = brand;
+        li.append(link);
         brandList.append(li);
       });
       brandSection.append(brandList);
@@ -302,16 +324,25 @@ export default async function decorate(block) {
   });
 
   const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand?.querySelector('.default-content-wrapper > p > a');
+  const brandContent = navBrand?.querySelector(':scope > .default-content-wrapper');
+  const brandLink = brandContent?.querySelector(':scope > p > a');
   if (brandLink) {
-    brandLink.className = '';
-    brandLink.closest('.default-content-wrapper').className = '';
+    brandLink.className = 'nav-brand-link';
+    brandContent.className = 'nav-brand-content';
   }
 
   const navSections = nav.querySelector('.nav-sections');
   if (navSections) {
     const buildPromises = [];
-    const topLevelItems = [...navSections.querySelectorAll(':scope .default-content-wrapper > ul > li')];
+    const navSectionsContent = navSections.querySelector(':scope > .default-content-wrapper');
+    const topLevelList = navSectionsContent?.querySelector(':scope > ul');
+    if (navSectionsContent) navSectionsContent.className = 'nav-sections-content';
+    topLevelList?.classList.add('nav-top-level');
+    const topLevelItems = [...(topLevelList?.children || [])];
+    topLevelItems.forEach((item) => {
+      item.classList.add('nav-top-item');
+      item.querySelector(':scope > p > a, :scope > a')?.classList.add('nav-top-label');
+    });
     const allCategories = topLevelItems.find((item) => {
       const label = item.querySelector(':scope > p > a, :scope > a');
       return label?.textContent.trim() === 'All Categories';
@@ -338,6 +369,7 @@ export default async function decorate(block) {
 
         const labelEl = navSection.querySelector(':scope > p')
           || navSection.querySelector(':scope > a');
+        labelEl?.classList.add('nav-top-label');
         const label = labelEl
           ? labelEl.textContent.replace(/[›»>\u203a]/g, '').trim()
           : '';
@@ -349,6 +381,10 @@ export default async function decorate(block) {
 
       navSection.addEventListener('focus', focusNavSection);
     });
+
+    topLevelItems.slice(-2)
+      .filter((item) => item.classList.contains('nav-drop'))
+      .forEach((item) => item.classList.add('nav-drop-align-right'));
 
     await Promise.all(buildPromises);
 
@@ -422,6 +458,12 @@ export default async function decorate(block) {
   const navWrapper = document.createElement('div');
   navWrapper.className = 'nav-wrapper';
   navWrapper.append(nav);
+  nav.querySelectorAll('.nav-tools ul').forEach((list) => {
+    list.classList.add('nav-tools-list');
+    list.querySelectorAll(':scope > li').forEach((item) => {
+      item.classList.add('nav-tool-item');
+    });
+  });
 
   // SVG icons — match by href
   const iconMap = [

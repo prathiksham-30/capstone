@@ -229,7 +229,7 @@
   font-weight: 800;
 }
 
-.checkout-summary .checkout-section-heading > div {
+.checkout-summary .checkout-section-copy {
   min-width: 0;
 }
 
@@ -524,12 +524,12 @@
   font-weight: 750;
 }
 
-.checkout-summary .checkout-next-steps > ul > li > span {
+.checkout-summary .checkout-next-step-icon {
   width: 20px;
   text-align: center;
 }
 
-.checkout-summary .checkout-totals-total span:last-child {
+.checkout-summary .checkout-totals-total .checkout-totals-value {
   font-size: 1.15rem;
 }
 
@@ -783,7 +783,7 @@
   color: var(--color-accent);
 }
 
-.checkout-summary .checkout-step > div {
+.checkout-summary .checkout-step-copy {
   min-width: 0;
 }
 
@@ -816,7 +816,7 @@
   font-size: 0.75rem;
 }
 
-.checkout-summary .checkout-empty > p:not(.checkout-eyebrow) {
+.checkout-summary .checkout-empty-description {
   max-width: 440px;
   margin: 0;
   color: var(--color-text-secondary);

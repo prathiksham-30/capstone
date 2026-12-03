@@ -345,7 +345,7 @@
   font-size: 0.88rem;
 }
 
-.account-overview .account-info-row:last-child {
+.account-overview .account-info-row-no-border {
   border-bottom: 0;
 }
 
@@ -502,7 +502,7 @@
   font-size: 1.05rem;
 }
 
-.account-overview .account-quick-link > span:nth-child(2) {
+.account-overview .account-quick-link-copy {
   display: flex;
   min-width: 0;
   flex-direction: column;

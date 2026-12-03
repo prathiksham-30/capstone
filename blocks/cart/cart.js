@@ -111,12 +111,12 @@ function renderCart(block, items) {
         <h2 id="cart-summary-title">Order summary</h2>
         <div class="cart-summary-rows">
           <div class="cart-summary-row">
-            <span>Subtotal</span>
-            <span>${formatPriceInINR(totals.subtotal)}</span>
+            <span class="cart-summary-label">Subtotal</span>
+            <span class="cart-summary-value">${formatPriceInINR(totals.subtotal)}</span>
           </div>
           <div class="cart-summary-row">
-            <span>Shipping</span>
-            <span class="${totals.shipping === 'FREE' ? 'cart-free-shipping' : ''}">
+            <span class="cart-summary-label">Shipping</span>
+            <span class="cart-summary-value ${totals.shipping === 'FREE' ? 'cart-free-shipping' : ''}">
               ${totals.shipping === 'FREE' ? 'Free' : formatPriceInINR(totals.shipping)}
             </span>
           </div>
@@ -132,8 +132,8 @@ function renderCart(block, items) {
           </div>
           <div class="cart-summary-divider"></div>
           <div class="cart-summary-row cart-summary-total">
-            <span>Total</span>
-            <span>${formatPriceInINR(totals.total)}</span>
+            <span class="cart-summary-label">Total</span>
+            <span class="cart-summary-value">${formatPriceInINR(totals.total)}</span>
           </div>
         </div>
         <a href="/checkout" class="cart-btn-primary">Continue to checkout <span aria-hidden="true">→</span></a>

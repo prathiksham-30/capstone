@@ -120,6 +120,38 @@ export function renderProductGrid(products, className = 'product-teaser-grid') {
   return grid;
 }
 
+export function decorateProductShowcaseIntro(intro, {
+  kicker,
+  description,
+  ctaLabel,
+  ctaHref,
+  heading,
+}) {
+  if (!intro || intro.querySelector('.product-showcase-kicker')) return;
+
+  const headingElement = intro.querySelector('h2');
+  const kickerElement = document.createElement('p');
+  kickerElement.className = 'product-showcase-kicker';
+  kickerElement.textContent = kicker;
+
+  const descriptionElement = document.createElement('p');
+  descriptionElement.className = 'product-showcase-description';
+  descriptionElement.textContent = description;
+
+  const cta = document.createElement('a');
+  cta.className = 'product-showcase-cta';
+  cta.href = ctaHref;
+  cta.textContent = ctaLabel;
+
+  if (headingElement) {
+    if (heading) headingElement.textContent = heading;
+    intro.insertBefore(kickerElement, headingElement);
+  } else {
+    intro.prepend(kickerElement);
+  }
+  intro.append(descriptionElement, cta);
+}
+
 export function showLoading(block) {
   block.innerHTML = `
     <div class="product-teaser-loading">

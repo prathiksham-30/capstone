@@ -1,23 +1,25 @@
+import { readBlockConfig } from '../../scripts/aem.js';
 import { fetchAllProducts } from '../../scripts/api.js';
 import {
-  loadProductTeaserStyles, renderProductGrid, showLoading, showEmpty,
+  decorateProductShowcaseIntro,
+  loadProductTeaserStyles,
+  renderProductGrid,
+  showLoading,
+  showEmpty,
 } from '../../scripts/teaser-utils.js';
 
 export default async function decorate(block) {
-  const config = {};
-  [...block.querySelectorAll(':scope > div')].forEach((row) => {
-    const key = row.children[0]?.textContent.trim().toLowerCase();
-    const value = row.children[1]?.textContent.trim();
-    if (key && value) config[key] = value;
-  });
-
+  const config = readBlockConfig(block);
   const parsedLimit = Number.parseInt(config.limit, 10);
   const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 6;
-  const intro = block.closest('.best-sellers-container')
-    ?.querySelector(':scope > .default-content-wrapper');
+  const section = block.closest('.best-sellers-container');
+  const intro = section?.querySelector(':scope > .section-content-wrapper');
+  section?.classList.add('product-showcase-container');
+  section?.classList.toggle('centered', block.classList.contains('centered'));
+  block.parentElement?.classList.add('product-showcase-wrapper');
   if (intro) {
     intro.classList.toggle('centered', block.classList.contains('centered'));
-    intro.classList.add('best-sellers-intro');
+    intro.classList.add('product-showcase-intro');
   }
 
   showLoading(block);
@@ -35,30 +37,14 @@ export default async function decorate(block) {
     return;
   }
 
-  if (intro) {
-    if (!intro.querySelector('.best-sellers-kicker')) {
-      const heading = intro.querySelector('h2');
-      const kicker = document.createElement('p');
-      kicker.className = 'best-sellers-kicker';
-      kicker.textContent = 'CUSTOMER FAVORITES';
-      const description = document.createElement('p');
-      description.className = 'best-sellers-description';
-      description.textContent = 'Top-rated finds our shoppers keep coming back for.';
-      const link = document.createElement('a');
-      link.className = 'best-sellers-cta';
-      link.href = '/category/all';
-      link.textContent = 'Explore best sellers';
-
-      if (heading) {
-        heading.textContent = 'Our best sellers';
-        intro.insertBefore(kicker, heading);
-      } else {
-        intro.prepend(kicker);
-      }
-      intro.append(description, link);
-    }
-  }
+  decorateProductShowcaseIntro(intro, {
+    kicker: 'CUSTOMER FAVORITES',
+    heading: 'Our best sellers',
+    description: 'Top-rated finds our shoppers keep coming back for.',
+    ctaLabel: 'Explore best sellers',
+    ctaHref: '/category/all',
+  });
 
   block.innerHTML = '';
-  block.append(renderProductGrid(products, 'best-sellers-grid'));
+  block.append(renderProductGrid(products, 'product-showcase-grid best-sellers-grid'));
 }

@@ -6,10 +6,6 @@
   color: var(--color-text-light);
 }
 
-.category-hero .default-content-wrapper {
-  max-width: 800px;
-}
-
 .category-hero-content {
   position: relative;
   z-index: 1;

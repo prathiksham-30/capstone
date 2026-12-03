@@ -1,3 +1,4 @@
+import { readBlockConfig } from '../../scripts/aem.js';
 import { getItems, getTotals, clearCart } from '../../scripts/cart.js';
 import { fetchProductsByIds } from '../../scripts/api.js';
 import { convertUsdToInr, formatPriceInINR } from '../../scripts/currency.js';
@@ -119,21 +120,21 @@ function renderConfirmed(block, orderId) {
         <ol class="checkout-steps-list">
           <li class="checkout-step checkout-step-complete">
             <span class="checkout-step-num">1</span>
-            <div>
+            <div class="checkout-step-copy">
               <strong>Order confirmed</strong>
               <p>Your order details are saved on this device.</p>
             </div>
           </li>
           <li class="checkout-step checkout-step-current" aria-current="step">
             <span class="checkout-step-num">2</span>
-            <div>
+            <div class="checkout-step-copy">
               <strong>We prepare your items</strong>
               <p>Your items are being prepared for dispatch.</p>
             </div>
           </li>
           <li class="checkout-step">
             <span class="checkout-step-num">3</span>
-            <div>
+            <div class="checkout-step-copy">
               <strong>On its way to you</strong>
               <p>We’ll share updates as your order moves.</p>
             </div>
@@ -156,7 +157,7 @@ function renderCheckout(block, items, totals) {
         <div class="checkout-empty-icon" aria-hidden="true">🛒</div>
         <p class="checkout-eyebrow">CHECKOUT</p>
         <h1>Your cart is empty</h1>
-        <p>Add a few things to your cart before checking out.</p>
+        <p class="checkout-empty-description">Add a few things to your cart before checking out.</p>
         <a href="/category/all" class="checkout-btn-primary">Continue shopping</a>
       </div>
     `;
@@ -188,7 +189,7 @@ function renderCheckout(block, items, totals) {
           <section class="checkout-section">
             <div class="checkout-section-heading">
               <span class="checkout-section-number">1</span>
-              <div>
+              <div class="checkout-section-copy">
                 <h2 class="checkout-section-title">Contact information</h2>
                 <p>We’ll use these details for order updates.</p>
               </div>
@@ -218,7 +219,7 @@ function renderCheckout(block, items, totals) {
           <section class="checkout-section">
             <div class="checkout-section-heading">
               <span class="checkout-section-number">2</span>
-              <div>
+              <div class="checkout-section-copy">
                 <h2 class="checkout-section-title">Delivery address</h2>
                 <p>Where should we deliver your order?</p>
               </div>
@@ -261,7 +262,7 @@ function renderCheckout(block, items, totals) {
           <section class="checkout-section">
             <div class="checkout-section-heading">
               <span class="checkout-section-number">3</span>
-              <div>
+              <div class="checkout-section-copy">
                 <h2 class="checkout-section-title">Payment method</h2>
                 <p>Choose how you’d like to pay.</p>
               </div>
@@ -324,20 +325,20 @@ function renderCheckout(block, items, totals) {
             </div>
             <div class="checkout-totals">
               <div class="checkout-totals-row">
-                <span>Subtotal</span>
-                <span>${formatPriceInINR(totals.subtotal)}</span>
+                <span class="checkout-totals-label">Subtotal</span>
+                <span class="checkout-totals-value">${formatPriceInINR(totals.subtotal)}</span>
               </div>
               <div class="checkout-totals-row">
-                <span>Shipping</span>
-                <span class="${totals.shipping === 'FREE' ? 'checkout-free' : ''}">
+                <span class="checkout-totals-label">Shipping</span>
+                <span class="checkout-totals-value ${totals.shipping === 'FREE' ? 'checkout-free' : ''}">
                   ${totals.shipping === 'FREE' ? 'Free' : formatPriceInINR(totals.shipping)}
                 </span>
               </div>
               <p class="checkout-shipping-note">Shipping is estimated from your order total.</p>
               <div class="checkout-totals-divider"></div>
               <div class="checkout-totals-row checkout-totals-total">
-                <span>Total</span>
-                <span>${formatPriceInINR(totals.total)}</span>
+                <span class="checkout-totals-label">Total</span>
+                <span class="checkout-totals-value">${formatPriceInINR(totals.total)}</span>
               </div>
             </div>
             <button class="checkout-btn-place-order" type="submit">
@@ -347,10 +348,10 @@ function renderCheckout(block, items, totals) {
             <div class="checkout-next-steps">
               <h3>Next steps</h3>
               <ul>
-                <li><span aria-hidden="true">✓</span> Order confirmation</li>
-                <li><span aria-hidden="true">📦</span> Packed within 1–2 days</li>
-                <li><span aria-hidden="true">🚚</span> Delivered in 3–5 days</li>
-                <li><span aria-hidden="true">↩</span> 30-day easy returns</li>
+                <li><span class="checkout-next-step-icon" aria-hidden="true">✓</span> Order confirmation</li>
+                <li><span class="checkout-next-step-icon" aria-hidden="true">📦</span> Packed within 1–2 days</li>
+                <li><span class="checkout-next-step-icon" aria-hidden="true">🚚</span> Delivered in 3–5 days</li>
+                <li><span class="checkout-next-step-icon" aria-hidden="true">↩</span> 30-day easy returns</li>
               </ul>
             </div>
           </div>
@@ -387,17 +388,11 @@ function renderCheckout(block, items, totals) {
 }
 
 export default async function decorate(block) {
-  const configRows = [...block.querySelectorAll(':scope > div')];
-  const config = {};
-  configRows.forEach((row) => {
-    const key = row.children[0]?.textContent.trim().toLowerCase();
-    const value = row.children[1]?.textContent.trim();
-    if (key && value) config[key] = value;
-  });
+  const config = readBlockConfig(block);
 
   const urlParams = new URLSearchParams(window.location.search);
   const orderId = urlParams.get('order');
-  const isConfirmed = config.status === 'confirmed'
+  const isConfirmed = String(config.status || '').trim().toLowerCase() === 'confirmed'
     || urlParams.get('status') === 'confirmed'
     || Boolean(orderId);
 
