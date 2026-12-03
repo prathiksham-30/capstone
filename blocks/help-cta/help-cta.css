@@ -1,0 +1,35 @@
+.help-cta {
+  padding: 2rem clamp(1rem, 3vw, 2rem);
+  background: var(--color-bg-dark);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+.help-cta h2,
+.help-cta h3 {
+  margin-top: 0;
+  color: var(--color-text-light);
+}
+
+.help-cta p {
+  color: var(--color-text-muted);
+}
+
+.help-cta .help-cta-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.5rem;
+  padding: 0.7rem 1.5rem;
+  border-radius: 4px;
+  background: var(--color-accent);
+  color: var(--color-text-light);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.help-cta .help-cta-link:hover {
+  background: var(--color-accent-hover);
+  color: var(--color-text-light);
+  text-decoration: none;
+}
