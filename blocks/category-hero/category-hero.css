@@ -2,7 +2,8 @@
   padding: 1.75rem clamp(1.25rem, 3vw, 2.5rem);
   border: 1px solid var(--color-border-subtle);
   border-radius: 12px;
-  background: linear-gradient(120deg, var(--color-category-gradient-start) 0%, var(--color-category-gradient-mid) 70%, var(--color-white) 100%);
+  background: var(--color-bg-dark);
+  color: var(--color-text-light);
 }
 
 .category-hero .default-content-wrapper {
@@ -18,14 +19,12 @@
 .category-hero h1 {
   font-size: clamp(1.8rem, 4vw, 3rem);
   font-weight: 800;
-  color: var(--color-bg-darker);
   margin: 0 0 0.75rem;
   line-height: 1.1;
 }
 
 .category-hero p {
   font-size: clamp(0.9rem, 1.5vw, 1.1rem);
-  color: var(--color-text-body);
   margin: 0;
   line-height: 1.6;
   max-width: 600px;
@@ -91,8 +90,50 @@
 }
 
 .category-hero.dark p {
-  color: var(--color-text-muted);
   font-size: clamp(1rem, 1.5vw, 1.2rem);
+}
+
+.category-hero.accent .category-hero-cta {
+  background: var(--color-bg-dark);
+}
+
+.category-hero.accent .category-hero-cta:hover {
+  background: var(--color-bg-darker);
+}
+
+/* Keep these overrides aligned with the more-specific listing styles in styles.css. */
+.category-hero,
+.category-hero-container .category-hero {
+  background-color: var(--color-bg-dark);
+  background-image: none;
+  color: var(--color-text-light);
+}
+
+.category-hero.dark,
+.category-hero-container .category-hero.dark {
+  background-color: var(--color-bg-darker);
+}
+
+.category-hero.light,
+.category-hero-container .category-hero.light {
+  background-color: var(--color-surface-product);
+  color: var(--color-text);
+}
+
+.category-hero.accent,
+.category-hero-container .category-hero.accent {
+  background-color: var(--color-accent);
+}
+
+.category-hero.warm,
+.category-hero-container .category-hero.warm {
+  background-color: var(--color-category-hero-warm-background);
+  color: var(--color-category-hero-warm-text);
+}
+
+.category-hero-container .category-hero h1,
+.category-hero-container .category-hero p {
+  color: inherit;
 }
 
 @media (width <= 768px) {
