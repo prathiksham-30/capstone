@@ -1,11 +1,5 @@
 .account-orders {
-  --orders-ink: #172033;
-  --orders-muted: #687386;
-  --orders-border: #e5e9f0;
-  --orders-soft: #f6f8fb;
-  --orders-accent: #e94560;
-
-  color: var(--orders-ink);
+  color: var(--color-text-strong);
 }
 
 .account-orders *,
@@ -30,7 +24,7 @@
 
 .account-orders .account-orders-eyebrow {
   margin: 0;
-  color: var(--orders-accent);
+  color: var(--color-accent);
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -38,7 +32,7 @@
 
 .account-orders .account-orders-header h1 {
   margin: 0.3rem 0 0;
-  color: var(--orders-ink);
+  color: var(--color-text-strong);
   font-size: clamp(1.7rem, 3vw, 2.2rem);
   font-weight: 780;
   letter-spacing: -0.035em;
@@ -46,7 +40,7 @@
 
 .account-orders .account-orders-subtitle {
   margin: 0.45rem 0 0;
-  color: var(--orders-muted);
+  color: var(--color-text-secondary);
   font-size: 0.9rem;
 }
 
@@ -55,7 +49,7 @@
   min-height: 42px;
   align-items: center;
   gap: 0.45rem;
-  color: var(--orders-accent);
+  color: var(--color-accent);
   font-size: 0.84rem;
   font-weight: 700;
   text-decoration: none;
@@ -63,7 +57,7 @@
 }
 
 .account-orders .account-orders-back:hover {
-  color: #bd334c;
+  color: var(--color-status-error);
   text-decoration: underline;
 }
 
@@ -75,16 +69,16 @@
 
 .account-orders .account-order-card {
   overflow: hidden;
-  border: 1px solid var(--orders-border);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 6px 24px rgb(23 32 51 / 4%);
+  background: var(--color-white);
+  box-shadow: 0 6px 24px var(--color-shadow-account);
   transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .account-orders .account-order-card:hover {
-  border-color: #d7dce5;
-  box-shadow: 0 10px 28px rgb(23 32 51 / 7%);
+  border-color: var(--color-account-card-hover-border);
+  box-shadow: 0 10px 28px rgb(var(--color-text-strong-rgb) / 7%);
 }
 
 .account-orders .account-order-summary {
@@ -101,7 +95,7 @@
 
 .account-orders .account-order-label {
   margin: 0 0 0.25rem;
-  color: #929baa;
+  color: var(--color-status-neutral);
   font-size: 0.68rem;
   font-weight: 750;
   letter-spacing: 0.08em;
@@ -111,7 +105,7 @@
 .account-orders .account-order-id {
   margin: 0;
   overflow-wrap: anywhere;
-  color: var(--orders-ink);
+  color: var(--color-text-strong);
   font-family: monospace;
   font-size: 0.9rem;
   font-weight: 750;
@@ -119,7 +113,7 @@
 
 .account-orders .account-order-date {
   margin: 0.3rem 0 0;
-  color: var(--orders-muted);
+  color: var(--color-text-secondary);
   font-size: 0.78rem;
 }
 
@@ -133,21 +127,21 @@
 .account-orders .account-order-status {
   padding: 0.38rem 0.7rem;
   border-radius: 999px;
-  background: var(--status-color, #929baa);
-  color: #fff;
+  background: var(--status-color, var(--color-status-neutral));
+  color: var(--color-white);
   font-size: 0.73rem;
   font-weight: 750;
   white-space: nowrap;
 }
 
 .account-orders .account-order-items {
-  color: var(--orders-muted);
+  color: var(--color-text-secondary);
   font-size: 0.8rem;
   white-space: nowrap;
 }
 
 .account-orders .account-order-total {
-  color: var(--orders-accent);
+  color: var(--color-accent);
   font-size: 1rem;
   font-weight: 800;
   white-space: nowrap;
@@ -160,10 +154,10 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.55rem 0.8rem;
-  border: 1px solid var(--orders-border);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 8px;
-  background: #fff;
-  color: #465166;
+  background: var(--color-white);
+  color: var(--color-text-secondary-strong);
   cursor: pointer;
   font: inherit;
   font-size: 0.78rem;
@@ -173,15 +167,15 @@
 }
 
 .account-orders .account-order-toggle:hover {
-  border-color: var(--orders-accent);
-  background: #fff8f9;
-  color: var(--orders-accent);
+  border-color: var(--color-accent);
+  background: var(--color-surface-accent-subtle);
+  color: var(--color-accent);
 }
 
 .account-orders .account-order-items-detail {
   padding: 1rem 1.25rem 1.1rem;
-  border-top: 1px solid var(--orders-border);
-  background: #fbfcfe;
+  border-top: 1px solid var(--color-border-subtle);
+  background: var(--color-account-order-detail-surface);
 }
 
 .account-orders .account-order-items-detail[hidden] {
@@ -198,13 +192,13 @@
 
 .account-orders .account-order-detail-heading h2 {
   margin: 0;
-  color: var(--orders-ink);
+  color: var(--color-text-strong);
   font-size: 0.9rem;
   font-weight: 750;
 }
 
 .account-orders .account-order-detail-heading > span {
-  color: var(--orders-muted);
+  color: var(--color-text-secondary);
   font-size: 0.76rem;
 }
 
@@ -219,7 +213,7 @@
   align-items: center;
   gap: 0.85rem;
   padding: 0.8rem 0;
-  border-top: 1px solid #edf0f4;
+  border-top: 1px solid var(--color-account-order-item-border);
 }
 
 .account-orders .account-order-item-img {
@@ -228,10 +222,10 @@
   height: 58px;
   place-items: center;
   overflow: hidden;
-  border: 1px solid var(--orders-border);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 9px;
-  background: #fff;
-  color: #9aa3b1;
+  background: var(--color-white);
+  color: var(--color-text-muted-contrast);
   text-decoration: none;
 }
 
@@ -249,25 +243,25 @@
 .account-orders .account-order-item-name {
   display: block;
   overflow-wrap: anywhere;
-  color: var(--orders-ink);
+  color: var(--color-text-strong);
   font-size: 0.86rem;
   font-weight: 700;
   text-decoration: none;
 }
 
 .account-orders .account-order-item-name:hover {
-  color: var(--orders-accent);
+  color: var(--color-accent);
 }
 
 .account-orders .account-order-item-price {
   margin: 0.3rem 0 0;
-  color: var(--orders-muted);
+  color: var(--color-text-secondary);
   font-size: 0.76rem;
 }
 
 .account-orders .account-order-item-total {
   margin: 0;
-  color: var(--orders-ink);
+  color: var(--color-text-strong);
   font-size: 0.86rem;
   font-weight: 750;
   white-space: nowrap;
@@ -278,7 +272,7 @@
   justify-content: flex-end;
   margin-top: 0.5rem;
   padding-top: 0.9rem;
-  border-top: 1px solid var(--orders-border);
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .account-orders .account-order-btn-reorder,
@@ -291,8 +285,8 @@
   padding: 0.65rem 1rem;
   border: 1px solid transparent;
   border-radius: 8px;
-  background: var(--orders-accent);
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-white);
   font-size: 0.82rem;
   font-weight: 750;
   text-decoration: none;
@@ -306,15 +300,15 @@
 .account-orders .account-order-btn-reorder:hover,
 .account-orders .account-orders-btn:hover {
   transform: translateY(-1px);
-  background: #c73652;
-  color: #fff;
+  background: var(--color-accent-hover);
+  color: var(--color-white);
   text-decoration: none;
 }
 
 .account-orders .account-order-no-items {
   margin: 0;
   padding: 1rem 0;
-  color: var(--orders-muted);
+  color: var(--color-text-secondary);
   font-size: 0.84rem;
 }
 
@@ -326,10 +320,10 @@
   justify-content: center;
   gap: 0.8rem;
   padding: 2rem;
-  border: 1px solid var(--orders-border);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 6px 24px rgb(23 32 51 / 4%);
+  background: var(--color-white);
+  box-shadow: 0 6px 24px var(--color-shadow-account);
   text-align: center;
 }
 
@@ -339,28 +333,28 @@
   height: 62px;
   place-items: center;
   border-radius: 50%;
-  background: #fff0f2;
-  color: var(--orders-accent);
+  background: var(--color-surface-accent);
+  color: var(--color-accent);
   font-size: 1.7rem;
 }
 
 .account-orders .account-orders-empty h2 {
   margin: 0;
-  color: var(--orders-ink);
+  color: var(--color-text-strong);
   font-size: 1.25rem;
 }
 
 .account-orders .account-orders-empty p {
   max-width: 400px;
   margin: 0;
-  color: var(--orders-muted);
+  color: var(--color-text-secondary);
   font-size: 0.88rem;
   line-height: 1.5;
 }
 
 .account-orders a:focus-visible,
 .account-orders button:focus-visible {
-  outline: 3px solid rgb(233 69 96 / 30%);
+  outline: 3px solid rgb(var(--color-accent-rgb) / 30%);
   outline-offset: 3px;
 }
 

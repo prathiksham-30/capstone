@@ -133,11 +133,11 @@ export function formatDate(isoString) {
  */
 export function getStatusColor(status) {
   const colors = {
-    Delivered: '#27ae60',
-    Shipped: '#3498db',
-    Processing: '#f5a623',
-    Cancelled: '#e94560',
-    Pending: '#aaa',
+    Delivered: 'var(--color-success)',
+    Shipped: 'var(--color-info)',
+    Processing: 'var(--color-amber)',
+    Cancelled: 'var(--color-accent)',
+    Pending: 'var(--color-neutral)',
   };
-  return colors[status] || '#aaa';
+  return colors[status] || 'var(--color-neutral)';
 }

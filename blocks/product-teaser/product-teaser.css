@@ -6,14 +6,14 @@
   justify-content: center;
   padding: 4rem 2rem;
   gap: 1rem;
-  color: #999;
+  color: var(--color-text-placeholder);
 }
 
 .product-teaser-spinner {
   width: 36px;
   height: 36px;
-  border: 3px solid #f0f0f0;
-  border-top-color: #e94560;
+  border: 3px solid var(--color-surface-loading);
+  border-top-color: var(--color-accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
 }
@@ -25,7 +25,7 @@
 .product-teaser-empty {
   text-align: center;
   padding: 3rem;
-  color: #999;
+  color: var(--color-text-placeholder);
 }
 
 .product-teaser-listing .product-teaser-toolbar {
@@ -38,7 +38,7 @@
 
 .product-teaser-listing .product-teaser-count {
   margin: 0;
-  color: #666;
+  color: var(--color-text-price-muted);
   font-size: 0.9rem;
 }
 
@@ -46,17 +46,17 @@
   min-height: 42px;
   max-width: 100%;
   padding: 0.55rem 2rem 0.55rem 0.75rem;
-  border: 1px solid #d9dee8;
+  border: 1px solid var(--color-product-card-border);
   border-radius: 8px;
-  background: #fff;
-  color: #465166;
+  background: var(--color-white);
+  color: var(--color-text-secondary-strong);
   cursor: pointer;
   font: inherit;
   font-size: 0.85rem;
 }
 
 .product-teaser-listing .product-teaser-sort:focus-visible {
-  outline: 3px solid rgb(233 69 96 / 20%);
+  outline: 3px solid rgb(var(--color-accent-rgb) / 20%);
   outline-offset: 2px;
 }
 
@@ -77,8 +77,8 @@
 .product-teaser-card {
   border-radius: 12px;
   overflow: hidden;
-  background: white;
-  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  background: var(--color-white);
+  box-shadow: 0 2px 12px rgb(var(--color-black-rgb) / 7%);
   transition: transform 0.3s, box-shadow 0.3s;
   display: flex;
   flex-direction: column;
@@ -86,7 +86,7 @@
 
 .product-teaser-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 10px 28px rgba(0,0,0,0.13);
+  box-shadow: 0 10px 28px rgb(var(--color-black-rgb) / 13%);
 }
 
 .product-teaser-link {
@@ -102,7 +102,7 @@
   position: relative;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  background: #f8f8f8;
+  background: var(--color-product-card-surface);
 }
 
 .product-teaser-image img {
@@ -121,8 +121,8 @@
   position: absolute;
   top: 10px;
   left: 10px;
-  background: #e94560;
-  color: white;
+  background: var(--color-accent);
+  color: var(--color-white);
   font-size: 0.7rem;
   font-weight: 700;
   padding: 0.2rem 0.5rem;
@@ -133,8 +133,8 @@
   position: absolute;
   top: 10px;
   right: 10px;
-  background: #ff9800;
-  color: white;
+  background: var(--color-product-promotion);
+  color: var(--color-white);
   font-size: 0.68rem;
   font-weight: 600;
   padding: 0.2rem 0.4rem;
@@ -152,7 +152,7 @@
 
 .product-teaser-brand {
   font-size: 0.7rem;
-  color: #aaa;
+  color: var(--color-neutral);
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin: 0;
@@ -161,7 +161,7 @@
 .product-teaser-title {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #1a1a2e;
+  color: var(--color-midnight);
   margin: 0;
   line-height: 1.4;
   display: -webkit-box;
@@ -174,7 +174,7 @@
 /* ── Short description ── */
 .product-teaser-desc {
   font-size: 0.78rem;
-  color: #888;
+  color: var(--color-product-teaser-muted);
   margin: 0;
   line-height: 1.5;
   display: -webkit-box;
@@ -196,20 +196,20 @@
 .product-teaser-price {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #e94560;
+  color: var(--color-accent);
 }
 
 .product-teaser-original {
   font-size: 0.8rem;
-  color: #ccc;
+  color: var(--color-product-rating-empty);
   text-decoration: line-through;
 }
 
 .product-teaser-discount {
   font-size: 0.72rem;
-  color: #27ae60;
+  color: var(--color-success);
   font-weight: 600;
-  background: rgba(39,174,96,0.1);
+  background: rgb(var(--color-success-rgb) / 10%);
   padding: 0.1rem 0.4rem;
   border-radius: 4px;
 }
@@ -222,14 +222,14 @@
 }
 
 .product-teaser-stars {
-  color: #f5a623;
+  color: var(--color-amber);
   font-size: 0.8rem;
   letter-spacing: 1px;
 }
 
 .product-teaser-reviews {
   font-size: 0.72rem;
-  color: #bbb;
+  color: var(--color-product-teaser-disabled);
 }
 
 /* ── Actions ── */
@@ -246,8 +246,8 @@
   justify-content: center;
   padding: 0.6rem;
   background: transparent;
-  color: #1a1a2e;
-  border: 1.5px solid #1a1a2e;
+  color: var(--color-midnight);
+  border: 1.5px solid var(--color-midnight);
   border-radius: 6px;
   font-size: 0.82rem;
   font-weight: 600;
@@ -257,14 +257,14 @@
 }
 
 .product-teaser-view:hover {
-  background: #1a1a2e;
-  color: white;
+  background: var(--color-midnight);
+  color: var(--color-white);
 }
 
 .product-teaser-cta {
   padding: 0.6rem;
-  background: #e94560;
-  color: white;
+  background: var(--color-accent);
+  color: var(--color-white);
   border: none;
   border-radius: 6px;
   font-size: 0.82rem;
@@ -273,8 +273,8 @@
   transition: background 0.2s;
 }
 
-.product-teaser-cta:hover { background: #c73652; }
-.product-teaser-cta.added { background: #27ae60; }
+.product-teaser-cta:hover { background: var(--color-accent-hover); }
+.product-teaser-cta.added { background: var(--color-success); }
 
 .product-teaser:not(.grid) .product-teaser-card {
   display: grid;

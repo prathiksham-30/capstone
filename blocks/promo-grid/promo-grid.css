@@ -6,7 +6,7 @@
 .promo-grid-loading {
   text-align: center;
   padding: 2rem;
-  color: #999;
+  color: var(--color-text-placeholder);
 }
 
 .promo-grid-wrapper {
@@ -67,7 +67,7 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 10px;
-  background: #f3f3f3;
+  background: var(--color-promo-grid-surface);
 }
 
 .promo-grid-image img {
@@ -88,7 +88,7 @@
 .promo-grid-placeholder {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, #e8e8e8, #f5f5f5);
+  background: linear-gradient(135deg, var(--color-surface-skeleton-alt), var(--color-promo-grid-skeleton-end));
 }
 
 .promo-grid-card-icon {
@@ -101,19 +101,19 @@
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  background: #fff;
-  color: #1a1a2e;
+  background: var(--color-white);
+  color: var(--color-midnight);
   transition: background 0.2s, color 0.2s;
 }
 
 .promo-grid-card:hover .promo-grid-card-icon {
-  background: #1a1a2e;
-  color: white;
+  background: var(--color-midnight);
+  color: var(--color-white);
 }
 
 .promo-grid-title {
   margin: 0.65rem 0 0;
-  color: #1a1a2e;
+  color: var(--color-midnight);
   font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.4;
@@ -121,13 +121,13 @@
 
 .promo-grid-description {
   margin: 0.3rem 0 0;
-  color: #666;
+  color: var(--color-text-price-muted);
   font-size: 0.8rem;
   line-height: 1.5;
 }
 
 .promo-grid-link:hover .promo-grid-title {
-  color: #e94560;
+  color: var(--color-accent);
 }
 
 .promo-grid-arrow {
@@ -142,10 +142,10 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #fff;
-  color: #1a1a2e;
+  background: var(--color-white);
+  color: var(--color-midnight);
   cursor: pointer;
-  box-shadow: 0 2px 12px rgb(0 0 0 / 15%);
+  box-shadow: 0 2px 12px var(--color-shadow-overlay);
   transform: translateY(-50%);
   transition: background 0.2s, color 0.2s, opacity 0.2s;
   opacity: 1;
@@ -162,7 +162,7 @@
 }
 
 .promo-grid-arrow:hover:not(:disabled) {
-  color: #e94560;
+  color: var(--color-accent);
 }
 
 /* Responsive */

@@ -6,17 +6,17 @@ main > .section > .product-gallery-wrapper {
 
 .product-gallery-inner {
   padding: 1.5rem;
-  border: 1px solid #e8ecf0;
+  border: 1px solid var(--color-border);
   border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 4px 18px rgb(0 0 0 / 5%);
+  background: var(--color-white);
+  box-shadow: 0 4px 18px var(--color-shadow-minimal);
 }
 
 .product-gallery-inner h3 {
   margin: 0 0 1.25rem;
   padding-bottom: 0.8rem;
-  border-bottom: 1px solid #e8ecf0;
-  color: #17202a;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-commerce-ink);
   font-size: 1.25rem;
   font-weight: 700;
 }
@@ -30,9 +30,9 @@ main > .section > .product-gallery-wrapper {
 .product-gallery-item {
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  border: 1px solid #edf0f2;
+  border: 1px solid var(--color-border-product);
   border-radius: 10px;
-  background: #f7f8fa;
+  background: var(--color-surface-neutral);
   cursor: pointer;
 }
 

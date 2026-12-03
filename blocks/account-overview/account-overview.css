@@ -1,12 +1,7 @@
 .account-overview {
-  --account-ink: #172033;
-  --account-muted: #687386;
-  --account-border: #e5e9f0;
-  --account-soft: #f6f8fb;
-  --account-accent: #e94560;
-  --account-green: #138354;
+  --account-green: var(--color-success-dark);
 
-  color: var(--account-ink);
+  color: var(--color-text-strong);
 }
 
 .account-overview *,
@@ -29,10 +24,10 @@
 .account-overview .account-section,
 .account-overview .account-stat,
 .account-overview .account-quick-link {
-  border: 1px solid var(--account-border);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 6px 24px rgb(23 32 51 / 4%);
+  background: var(--color-white);
+  box-shadow: 0 6px 24px var(--color-shadow-account);
 }
 
 .account-overview .account-sidebar {
@@ -59,8 +54,8 @@
   place-items: center;
   margin-bottom: 0.8rem;
   border-radius: 50%;
-  background: linear-gradient(140deg, #f16a7d, #a8294c 60%, #172033);
-  color: #fff;
+  background: linear-gradient(140deg, var(--color-account-gradient-start), var(--color-account-gradient-end) 60%, var(--color-text-strong));
+  color: var(--color-white);
   font-size: 1.35rem;
   font-weight: 800;
   letter-spacing: 0.04em;
@@ -68,7 +63,7 @@
 
 .account-overview .account-name {
   margin: 0;
-  color: var(--account-ink);
+  color: var(--color-text-strong);
   font-size: 1.05rem;
   font-weight: 750;
 }
@@ -77,13 +72,13 @@
   max-width: 100%;
   margin: 0.35rem 0 0;
   overflow-wrap: anywhere;
-  color: var(--account-muted);
+  color: var(--color-text-secondary);
   font-size: 0.8rem;
 }
 
 .account-overview .account-member {
   margin: 0.5rem 0 0;
-  color: #929baa;
+  color: var(--color-status-neutral);
   font-size: 0.74rem;
 }
 
@@ -92,7 +87,7 @@
   flex-direction: column;
   gap: 0.3rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--account-border);
+  border-top: 1px solid var(--color-border-subtle);
 }
 
 .account-overview .account-nav-link {
@@ -102,7 +97,7 @@
   gap: 0.7rem;
   padding: 0.65rem 0.75rem;
   border-radius: 8px;
-  color: #505b6e;
+  color: var(--color-account-text-secondary);
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
@@ -113,20 +108,20 @@
   display: grid;
   width: 24px;
   place-items: center;
-  color: #8a94a3;
+  color: var(--color-account-text-muted);
   font-size: 1.05rem;
 }
 
 .account-overview .account-nav-link:hover,
 .account-overview .account-nav-link.active {
-  background: #fff0f2;
-  color: var(--account-accent);
+  background: var(--color-surface-accent);
+  color: var(--color-accent);
   text-decoration: none;
 }
 
 .account-overview .account-nav-link.active > span,
 .account-overview .account-nav-link:hover > span {
-  color: var(--account-accent);
+  color: var(--color-accent);
 }
 
 .account-overview .account-main {
@@ -146,7 +141,7 @@
 
 .account-overview .account-eyebrow {
   margin: 0;
-  color: var(--account-accent);
+  color: var(--color-accent);
   font-size: 0.68rem;
   font-weight: 800;
   letter-spacing: 0.12em;
@@ -154,7 +149,7 @@
 
 .account-overview .account-page-heading h1 {
   margin: 0.3rem 0 0;
-  color: var(--account-ink);
+  color: var(--color-text-strong);
   font-size: clamp(1.6rem, 3vw, 2rem);
   font-weight: 780;
   letter-spacing: -0.035em;
@@ -165,7 +160,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: var(--account-accent);
+  color: var(--color-accent);
   font-size: 0.84rem;
   font-weight: 700;
   text-decoration: none;
@@ -173,7 +168,7 @@
 
 .account-overview .account-shop-link:hover,
 .account-overview .account-section-link:hover {
-  color: #bd334c;
+  color: var(--color-status-error);
   text-decoration: underline;
 }
 
@@ -199,30 +194,30 @@
   grid-row: span 2;
   place-items: center;
   border-radius: 11px;
-  background: #fff0f2;
-  color: var(--account-accent);
+  background: var(--color-surface-accent);
+  color: var(--color-accent);
   font-size: 1rem;
   font-weight: 750;
 }
 
 .account-overview .account-stat-icon-green {
-  background: #e8f7f0;
+  background: var(--color-account-success-surface);
   color: var(--account-green);
 }
 
 .account-overview .account-stat-icon-blue {
-  background: #eaf3ff;
-  color: #3478c8;
+  background: var(--color-account-info-surface);
+  color: var(--color-account-info-text);
 }
 
 .account-overview .account-stat-icon-pink {
-  background: #fff0f2;
+  background: var(--color-surface-accent);
 }
 
 .account-overview .account-stat-num {
   min-width: 0;
   overflow-wrap: anywhere;
-  color: var(--account-ink);
+  color: var(--color-text-strong);
   font-size: clamp(1.05rem, 2vw, 1.4rem);
   font-weight: 800;
   line-height: 1.15;
@@ -234,7 +229,7 @@
 
 .account-overview .account-stat-label {
   margin-top: 0.25rem;
-  color: var(--account-muted);
+  color: var(--color-text-secondary);
   font-size: 0.7rem;
   font-weight: 650;
   text-transform: uppercase;
@@ -253,12 +248,12 @@
   gap: 0.8rem;
   margin-bottom: 1rem;
   padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--account-border);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .account-overview .account-section-header h2 {
   margin: 0.3rem 0 0;
-  color: var(--account-ink);
+  color: var(--color-text-strong);
   font-size: 1rem;
   font-weight: 750;
 }
@@ -271,15 +266,15 @@
   padding: 0.85rem;
   border: 1px solid transparent;
   border-radius: 10px;
-  background: var(--account-soft);
+  background: var(--color-surface-subtle);
   color: inherit;
   text-decoration: none;
   transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .account-overview .account-recent-order:hover {
-  border-color: #f2c5cd;
-  background: #fff8f9;
+  border-color: var(--color-account-error-border);
+  background: var(--color-surface-accent-subtle);
   text-decoration: none;
 }
 
@@ -289,8 +284,8 @@
   height: 40px;
   place-items: center;
   border-radius: 10px;
-  background: #fff;
-  color: var(--account-accent);
+  background: var(--color-white);
+  color: var(--color-accent);
   font-size: 1.1rem;
 }
 
@@ -303,7 +298,7 @@
 
 .account-overview .account-recent-order-id {
   overflow-wrap: anywhere;
-  color: var(--account-ink);
+  color: var(--color-text-strong);
   font-family: monospace;
   font-size: 0.85rem;
   font-weight: 750;
@@ -311,22 +306,22 @@
 
 .account-overview .account-recent-order-date,
 .account-overview .account-recent-order-items {
-  color: var(--account-muted);
+  color: var(--color-text-secondary);
   font-size: 0.76rem;
 }
 
 .account-overview .account-status-badge {
   padding: 0.35rem 0.65rem;
   border-radius: 999px;
-  background: var(--status-color, #929baa);
-  color: #fff;
+  background: var(--status-color, var(--color-status-neutral));
+  color: var(--color-white);
   font-size: 0.72rem;
   font-weight: 750;
   white-space: nowrap;
 }
 
 .account-overview .account-recent-order-total {
-  color: var(--account-accent);
+  color: var(--color-accent);
   font-size: 0.95rem;
   font-weight: 800;
   white-space: nowrap;
@@ -346,7 +341,7 @@
   grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
   gap: 1rem;
   padding: 0.8rem 0;
-  border-bottom: 1px solid #f0f2f5;
+  border-bottom: 1px solid var(--color-account-border-muted);
   font-size: 0.88rem;
 }
 
@@ -355,11 +350,11 @@
 }
 
 .account-overview .account-info-label {
-  color: var(--account-muted);
+  color: var(--color-text-secondary);
 }
 
 .account-overview .account-info-value {
-  color: var(--account-ink);
+  color: var(--color-text-strong);
   font-weight: 650;
   overflow-wrap: anywhere;
 }
@@ -370,10 +365,10 @@
   align-items: center;
   justify-content: center;
   padding: 0.45rem 0.8rem;
-  border: 1px solid var(--account-border);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 7px;
-  background: #fff;
-  color: #505b6e;
+  background: var(--color-white);
+  color: var(--color-account-text-secondary);
   cursor: pointer;
   font: inherit;
   font-size: 0.78rem;
@@ -383,14 +378,14 @@
 }
 
 .account-overview .account-edit-btn:hover {
-  border-color: var(--account-accent);
-  color: var(--account-accent);
+  border-color: var(--color-accent);
+  color: var(--color-accent);
 }
 
 .account-overview .account-address-default {
   padding: 0.3rem 0.6rem;
   border-radius: 999px;
-  background: #e8f7f0;
+  background: var(--color-account-success-surface);
   color: var(--account-green);
   font-size: 0.72rem;
   font-weight: 750;
@@ -413,7 +408,7 @@
 }
 
 .account-overview .account-form-field label {
-  color: #465166;
+  color: var(--color-text-secondary-strong);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -422,17 +417,17 @@
   width: 100%;
   min-height: 44px;
   padding: 0.65rem 0.75rem;
-  border: 1px solid #d9dfe8;
+  border: 1px solid var(--color-border-control);
   border-radius: 7px;
   outline: none;
-  color: var(--account-ink);
+  color: var(--color-text-strong);
   font: inherit;
   font-size: 0.88rem;
 }
 
 .account-overview .account-form-field input:focus {
-  border-color: var(--account-accent);
-  box-shadow: 0 0 0 3px rgb(233 69 96 / 12%);
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgb(var(--color-accent-rgb) / 12%);
 }
 
 .account-overview .account-form-actions {
@@ -454,22 +449,22 @@
 }
 
 .account-overview .account-btn-save {
-  background: var(--account-accent);
-  color: #fff;
+  background: var(--color-accent);
+  color: var(--color-white);
 }
 
 .account-overview .account-btn-save:hover {
-  background: #c73652;
+  background: var(--color-accent-hover);
 }
 
 .account-overview .account-btn-cancel {
-  border-color: var(--account-border);
-  background: #fff;
-  color: var(--account-ink);
+  border-color: var(--color-border-subtle);
+  background: var(--color-white);
+  color: var(--color-text-strong);
 }
 
 .account-overview .account-btn-cancel:hover {
-  border-color: var(--account-ink);
+  border-color: var(--color-text-strong);
 }
 
 .account-overview .account-quick-links {
@@ -485,14 +480,14 @@
   align-items: center;
   gap: 0.7rem;
   padding: 0.85rem;
-  color: var(--account-ink);
+  color: var(--color-text-strong);
   text-decoration: none;
   transition: border-color 150ms ease, transform 150ms ease;
 }
 
 .account-overview .account-quick-link:hover {
   transform: translateY(-2px);
-  border-color: #f2c5cd;
+  border-color: var(--color-account-error-border);
   text-decoration: none;
 }
 
@@ -502,8 +497,8 @@
   height: 38px;
   place-items: center;
   border-radius: 10px;
-  background: #fff0f2;
-  color: var(--account-accent);
+  background: var(--color-surface-accent);
+  color: var(--color-accent);
   font-size: 1.05rem;
 }
 
@@ -519,18 +514,18 @@
 }
 
 .account-overview .account-quick-link small {
-  color: var(--account-muted);
+  color: var(--color-text-secondary);
   font-size: 0.7rem;
   line-height: 1.35;
 }
 
 .account-overview .account-quick-link-arrow {
-  color: var(--account-accent);
+  color: var(--color-accent);
 }
 
 .account-overview .account-overview-inner a:focus-visible,
 .account-overview button:focus-visible {
-  outline: 3px solid rgb(233 69 96 / 30%);
+  outline: 3px solid rgb(var(--color-accent-rgb) / 30%);
   outline-offset: 3px;
 }
 

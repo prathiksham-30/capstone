@@ -1,5 +1,5 @@
 .footer-bottom {
-  background: #0f0f1a;
+  background: var(--color-footer-bottom-surface);
   padding: 1.25rem 4rem;
 }
 
@@ -12,7 +12,7 @@
 }
 
 .footer-bottom p {
-  color: #a0a0b8;
+  color: var(--color-footer-muted);
   font-size: 0.85rem;
   margin: 0;
 }
@@ -26,14 +26,14 @@
 }
 
 .footer-bottom ul li a {
-  color: #a0a0b8;
+  color: var(--color-footer-muted);
   font-size: 0.85rem;
   text-decoration: none;
   transition: color 0.2s;
 }
 
 .footer-bottom ul li a:hover {
-  color: #e94560;
+  color: var(--color-accent);
 }
 
 @media (width <= 540px) {

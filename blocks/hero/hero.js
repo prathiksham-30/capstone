@@ -72,7 +72,6 @@ const CTA_LABELS = {
   laptops: 'Shop Laptops',
   smartphones: 'Shop Phones',
 };
-const SLIDE_ACCENTS = ['#e94560', '#1a1a2e', '#c0a060', '#2c3e50'];
 
 function getSlideConfig(block) {
   const categories = [...block.querySelectorAll(':scope > div')]
@@ -85,11 +84,10 @@ function getSlideConfig(block) {
     .filter(Boolean);
   const slideCategories = categories.length ? categories : DEFAULT_CATEGORIES;
 
-  return slideCategories.map((category, index) => ({
+  return slideCategories.map((category) => ({
     category,
     cta: CTA_LABELS[category] || 'Shop Now',
     link: `/category/${category}`,
-    accent: SLIDE_ACCENTS[index % SLIDE_ACCENTS.length],
   }));
 }
 
@@ -125,8 +123,6 @@ export default async function decorate(block) {
   slidesData.forEach((slide, i) => {
     const el = document.createElement('div');
     el.className = `hero-slide${i === 0 ? ' active' : ''}`;
-    el.style.setProperty('--accent', slide.accent);
-
     el.innerHTML = `
       <div class="hero-slide-left">
         <div class="hero-slide-tag">${slide.category.replace(/-/g, ' ')}</div>

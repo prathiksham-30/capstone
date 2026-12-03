@@ -11,7 +11,7 @@ main > .section.promo-banner-container {
 
 .promo-banner-loading {
   height: 320px;
-  background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+  background: linear-gradient(90deg, var(--color-surface-loading) 25%, var(--color-surface-skeleton-alt) 50%, var(--color-surface-loading) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 20px;
@@ -28,7 +28,7 @@ main > .section.promo-banner-container {
   grid-template-columns: 1fr 1fr;
   grid-template-areas: "content image";
   min-height: 360px;
-  background: #1a1a2e;
+  background: var(--color-bg-dark);
   border-radius: 20px;
   overflow: hidden;
 }
@@ -41,7 +41,7 @@ main > .section.promo-banner-container {
   justify-content: center;
   gap: 1rem;
   padding: 3rem 3.5rem;
-  background: #1a1a2e;
+  background: var(--color-bg-dark);
   position: relative;
   z-index: 1;
 }
@@ -53,7 +53,7 @@ main > .section.promo-banner-container {
   width: 300px;
   height: 300px;
   border-radius: 50%;
-  background: rgba(233,69,96,0.08);
+  background: rgb(var(--color-accent-rgb) / 8%);
   top: -50px;
   left: -80px;
   z-index: 0;
@@ -61,8 +61,8 @@ main > .section.promo-banner-container {
 
 .promo-banner-tag {
   display: inline-block;
-  background: rgba(233,69,96,0.15);
-  color: #e94560;
+  background: rgb(var(--color-accent-rgb) / 15%);
+  color: var(--color-accent);
   font-size: 0.72rem;
   font-weight: 700;
   text-transform: uppercase;
@@ -77,7 +77,7 @@ main > .section.promo-banner-container {
 .promo-banner-title {
   font-size: 2.2rem;
   font-weight: 800;
-  color: white;
+  color: var(--color-text-light);
   line-height: 1.15;
   margin: 0;
   position: relative;
@@ -86,7 +86,7 @@ main > .section.promo-banner-container {
 
 .promo-banner-desc {
   font-size: 0.95rem;
-  color: rgba(255,255,255,0.72);
+  color: rgb(var(--color-white-rgb) / 72%);
   line-height: 1.65;
   margin: 0;
   max-width: 380px;
@@ -98,8 +98,8 @@ main > .section.promo-banner-container {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: #c73652;
-  color: #ffffff !important;
+  background: var(--color-accent-hover);
+  color: var(--color-text-light) !important;
   padding: 0.8rem 2rem;
   border-radius: 6px;
   text-decoration: none !important;
@@ -114,8 +114,8 @@ main > .section.promo-banner-container {
 }
 
 .promo-banner-cta:hover {
-  background: #a72742;
-  color: #ffffff !important;
+  background: var(--color-accent-hover-strong);
+  color: var(--color-text-light) !important;
   text-decoration: none !important;
   transform: translateX(4px);
 }
@@ -149,19 +149,23 @@ main > .section.promo-banner-container {
   inset: 0;
   background: linear-gradient(
     to right,
-    rgba(26,26,46,0.6) 0%,
-    rgba(26,26,46,0) 40%
+    rgb(var(--color-midnight-rgb) / 60%) 0%,
+    rgb(var(--color-midnight-rgb) / 0%) 40%
   );
   z-index: 1;
 }
 
 .promo-banner.dark .promo-banner-inner,
 .promo-banner.dark .promo-banner-content {
-  background-color: #090d18;
+  background-color: var(--color-bg-darker);
 }
 
 .promo-banner.dark .promo-banner-image-overlay {
-  background: linear-gradient(90deg, rgb(9 13 24 / 55%), rgb(9 13 24 / 10%));
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-deep-overlay-rgb) / 55%),
+    rgb(var(--color-deep-overlay-rgb) / 10%)
+  );
 }
 
 .promo-banner.reverse .promo-banner-inner {
@@ -169,7 +173,7 @@ main > .section.promo-banner-container {
 }
 
 .promo-banner.gradient .promo-banner-content {
-  background: linear-gradient(135deg, #1a1a2e 0%, #31245c 58%, #71304f 100%);
+  background: linear-gradient(135deg, var(--color-bg-dark), var(--color-accent));
 }
 
 /* ── Responsive ── */

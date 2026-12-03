@@ -9,7 +9,7 @@
   width: 100%;
   height: 560px;
   overflow: hidden;
-  background: #1a1a2e;
+  background: var(--color-midnight);
   margin: 0;
   padding: 0;
   display: block;
@@ -18,7 +18,7 @@
 .hero-loading {
   width: 100%;
   height: 100%;
-  background: linear-gradient(90deg, #1a1a2e 25%, #2a2a3e 50%, #1a1a2e 75%);
+  background: linear-gradient(90deg, var(--color-midnight) 25%, var(--color-hero-shimmer-mid) 50%, var(--color-midnight) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
 }
@@ -58,8 +58,8 @@
   flex-direction: column;
   justify-content: center;
   padding: 3rem 3rem 3rem clamp(2rem, 5vw, 5rem);
-  background: #1a1a2e;
-  color: white;
+  background: var(--color-midnight);
+  color: var(--color-white);
   gap: 0.75rem;
   box-sizing: border-box;
   overflow: hidden;
@@ -72,8 +72,8 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: #e94560;
-  background: rgba(233,69,96,0.12);
+  color: var(--color-accent);
+  background: rgb(var(--color-accent-rgb) / 12%);
   display: inline-block;
   padding: 0.25rem 0.75rem;
   border-radius: 20px;
@@ -84,13 +84,13 @@
   font-size: clamp(1.6rem, 3vw, 2.8rem);
   font-weight: 800;
   line-height: 1.1;
-  color: white;
+  color: var(--color-white);
   margin: 0;
 }
 
 .hero-slide-subtitle {
   font-size: clamp(0.85rem, 1.2vw, 1rem);
-  color: rgba(255,255,255,0.75);
+  color: rgb(var(--color-white-rgb) / 75%);
   line-height: 1.6;
   margin: 0;
   max-width: 340px;
@@ -98,7 +98,7 @@
 
 .hero-slide-brand {
   font-size: 0.75rem;
-  color: rgba(255,255,255,0.45);
+  color: rgb(var(--color-white-rgb) / 45%);
   text-transform: uppercase;
   letter-spacing: 1px;
   margin: 0;
@@ -106,12 +106,12 @@
 
 .hero-slide-price {
   font-size: 0.95rem;
-  color: rgba(255,255,255,0.8);
+  color: rgb(var(--color-white-rgb) / 80%);
   margin: 0;
 }
 
 .hero-slide-price strong {
-  color: #e94560;
+  color: var(--color-accent);
   font-size: 1.2rem;
   font-weight: 700;
 }
@@ -120,8 +120,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: #e94560;
-  color: white !important;
+  background: var(--color-accent);
+  color: var(--color-white) !important;
   padding: 0.75rem 1.75rem;
   border-radius: 4px;
   text-decoration: none;
@@ -133,7 +133,7 @@
 }
 
 .hero-slide-cta:hover {
-  background: #c73652;
+  background: var(--color-accent-hover);
   transform: translateX(3px);
   text-decoration: none;
 }
@@ -142,7 +142,7 @@
 .hero-slide-right {
   position: relative;
   overflow: hidden;
-  background: #f5f0eb;
+  background: var(--color-hero-surface-warm);
   width: 100%;
   height: 100%;
 }
@@ -152,7 +152,7 @@
   width: 500px;
   height: 500px;
   border-radius: 50%;
-  background: rgba(233,69,96,0.06);
+  background: rgb(var(--color-accent-rgb) / 6%);
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
@@ -182,9 +182,9 @@
   position: absolute;
   bottom: 1.75rem;
   z-index: 10;
-  background: rgba(255,255,255,0.12);
-  color: white;
-  border: 1.5px solid rgba(255,255,255,0.25);
+  background: rgb(var(--color-white-rgb) / 12%);
+  color: var(--color-white);
+  border: 1.5px solid rgb(var(--color-white-rgb) / 25%);
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -197,8 +197,8 @@
 }
 
 .hero-arrow:hover {
-  background: #e94560;
-  border-color: #e94560;
+  background: var(--color-accent);
+  border-color: var(--color-accent);
 }
 
 .hero-arrow-prev { left: clamp(1.5rem, 4vw, 4rem); }
@@ -219,7 +219,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(255,255,255,0.35);
+  background: rgb(var(--color-white-rgb) / 35%);
   border: none;
   cursor: pointer;
   padding: 0;
@@ -227,7 +227,7 @@
 }
 
 .hero-dot.active {
-  background: #e94560;
+  background: var(--color-accent);
   width: 20px;
   border-radius: 3px;
 }

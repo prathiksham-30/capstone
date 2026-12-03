@@ -15,12 +15,12 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 8px rgb(var(--color-black-rgb) / 6%);
   transition: box-shadow 0.2s ease;
 }
 
 .cards ul li:hover {
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 6px 20px rgb(var(--color-black-rgb) / 12%);
 }
 
 .cards ul li h3 {
@@ -32,7 +32,7 @@
 
 .cards ul li p {
   font-size: 0.95rem;
-  color: #59666c;
+  color: var(--color-cards-text-muted);
   margin: 0;
   flex: 1;
 }

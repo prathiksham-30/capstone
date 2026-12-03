@@ -6,18 +6,18 @@ main > .section > .product-specs-wrapper {
 
 .product-specs-inner {
   overflow: hidden;
-  border: 1px solid #e8ecf0;
+  border: 1px solid var(--color-border);
   border-radius: 14px;
-  background: #fff;
-  box-shadow: 0 4px 18px rgb(0 0 0 / 5%);
+  background: var(--color-white);
+  box-shadow: 0 4px 18px var(--color-shadow-minimal);
 }
 
 .product-specs-inner h3 {
   margin: 0;
   padding: 1.25rem 1.5rem;
-  border-bottom: 1px solid #e8ecf0;
-  background: #f7f8fa;
-  color: #17202a;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-neutral);
+  color: var(--color-commerce-ink);
   font-size: 1.25rem;
   font-weight: 700;
 }
@@ -29,7 +29,7 @@ main > .section > .product-specs-wrapper {
 }
 
 .product-specs-table tr {
-  border-bottom: 1px solid #edf0f2;
+  border-bottom: 1px solid var(--color-border-product);
 }
 
 .product-specs-table tr:last-child {
@@ -37,13 +37,13 @@ main > .section > .product-specs-wrapper {
 }
 
 .product-specs-table tr:nth-child(even) {
-  background: #fafbfc;
+  background: var(--color-product-specs-surface);
 }
 
 .product-specs-table th {
   width: 32%;
   padding: 0.8rem 1.5rem;
-  color: #52606d;
+  color: var(--color-text-body);
   font-weight: 600;
   text-align: left;
   vertical-align: top;
@@ -51,7 +51,7 @@ main > .section > .product-specs-wrapper {
 
 .product-specs-table td {
   padding: 0.8rem 1.5rem;
-  color: #26323d;
+  color: var(--color-product-specs-text);
   line-height: 1.5;
 }
 
