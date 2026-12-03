@@ -376,7 +376,7 @@ main > .section.product-teaser-container {
   margin: 0 auto;
 }
 
-.product-teaser-container .product-teaser-grid {
+.product-teaser-container .product-teaser.grid .product-teaser-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1.25rem;
   padding: 0;
@@ -552,7 +552,7 @@ main > .section.product-teaser-container {
 }
 
 @media (width <= 1100px) {
-  .product-teaser-container .product-teaser-grid {
+  .product-teaser-container .product-teaser.grid .product-teaser-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
@@ -571,7 +571,7 @@ main > .section.product-teaser-container {
     padding: 1.25rem 1rem 2rem;
   }
 
-  .product-teaser-container .product-teaser-grid {
+  .product-teaser-container .product-teaser.grid .product-teaser-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.875rem;
   }
