@@ -204,6 +204,12 @@ main > .section.promo-banner-container {
     min-height: unset;
   }
 
+  .promo-banner.reverse .promo-banner-inner {
+    grid-template-areas:
+      "image"
+      "content";
+  }
+
   .promo-banner-image {
     grid-row: 1;
     min-height: 240px;
