@@ -1,7 +1,7 @@
 import { loadFragment } from '../fragment/fragment.js';
 
 export default async function decorate(block) {
-  if (!block.firstElementChild) {
+  if (!block.textContent.trim()) {
     const footerMeta = document.querySelector('meta[name="footer"]');
     const footerPath = footerMeta
       ? new URL(footerMeta.content, window.location).pathname
@@ -10,6 +10,7 @@ export default async function decorate(block) {
     const fragment = await loadFragment(footerPath);
     if (!fragment) throw new Error(`Unable to load footer fragment: ${footerPath}`);
 
+    block.textContent = '';
     while (fragment.firstElementChild) block.append(fragment.firstElementChild);
   }
 
