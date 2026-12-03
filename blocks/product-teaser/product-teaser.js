@@ -1,6 +1,7 @@
 import { fetchProductsByCategory, fetchProductsByApiCategory } from '../../scripts/api.js';
 import { addItem } from '../../scripts/cart.js';
 import { formatPriceInINR } from '../../scripts/currency.js';
+import { getProductPresentation } from '../../scripts/product-utils.js';
 import { createProductSortSelect, sortProducts } from '../../scripts/teaser-utils.js';
 
 const SHOPEDGE_CATEGORIES = ['all', 'shoes', 'clothing', 'accessories', 'gadgets', 'beauty', 'home-living', 'groceries'];
@@ -49,13 +50,7 @@ function renderCard(product, category) {
   const card = document.createElement('div');
   card.className = 'product-teaser-card';
 
-  const discount = product.discountPercentage > 0
-    ? Math.round(product.discountPercentage)
-    : 0;
-  const originalPrice = discount > 0
-    ? (product.price / (1 - discount / 100)).toFixed(2)
-    : null;
-  const stars = '★'.repeat(Math.round(product.rating)) + '☆'.repeat(5 - Math.round(product.rating));
+  const { discount, originalPrice, stars } = getProductPresentation(product);
 
   const brand = product.brand || product.category;
   const brandFilter = encodeURIComponent(brand);

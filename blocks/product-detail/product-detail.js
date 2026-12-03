@@ -1,6 +1,7 @@
 import { fetchProductById } from '../../scripts/api.js';
 import { addItem } from '../../scripts/cart.js';
 import { formatPriceInINR } from '../../scripts/currency.js';
+import { getProductPresentation } from '../../scripts/product-utils.js';
 
 function getProductId(block) {
   // 1. Check ?id= query param
@@ -43,12 +44,7 @@ export default async function decorate(block) {
   const metaDesc = document.querySelector('meta[name="description"]');
   if (metaDesc) metaDesc.setAttribute('content', product.description);
 
-  const discount = product.discountPercentage > 0
-    ? Math.round(product.discountPercentage) : 0;
-  const originalPrice = discount > 0
-    ? (product.price / (1 - discount / 100)).toFixed(2) : null;
-  const stars = '★'.repeat(Math.round(product.rating))
-    + '☆'.repeat(5 - Math.round(product.rating));
+  const { discount, originalPrice, stars } = getProductPresentation(product);
 
   // Key features from description sentences
   const features = product.description

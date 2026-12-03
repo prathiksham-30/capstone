@@ -9,16 +9,7 @@ import {
   saveProfile,
 } from '../../scripts/account.js';
 import { formatAmountInINR } from '../../scripts/currency.js';
-
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
-  }[character]));
-}
+import escapeHTML from '../../scripts/utils.js';
 
 export default function decorate(block) {
   const profile = getProfile();

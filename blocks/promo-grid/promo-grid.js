@@ -1,4 +1,5 @@
 import { fetchProductsByApiCategory } from '../../scripts/api.js';
+import { getProductWithBestImage } from '../../scripts/product-utils.js';
 
 export default async function decorate(block) {
   const rows = [...block.querySelectorAll(':scope > div')];
@@ -22,10 +23,9 @@ export default async function decorate(block) {
   const enriched = await Promise.all(
     categories.map(async (category) => {
       const products = await fetchProductsByApiCategory(category.slug, 1);
-      const product = products[0];
       return {
         ...category,
-        image: product?.images?.[0] || product?.thumbnail || '',
+        image: getProductWithBestImage(products).image,
       };
     }),
   );

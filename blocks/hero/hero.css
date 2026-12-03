@@ -61,7 +61,6 @@
   background: var(--color-midnight);
   color: var(--color-white);
   gap: 0.75rem;
-  box-sizing: border-box;
   overflow: hidden;
   position: relative;
   z-index: 2;
@@ -167,7 +166,6 @@
   object-fit: contain !important;
   object-position: center !important;
   padding: clamp(1rem, 3vw, 2.5rem);
-  box-sizing: border-box;
   display: block;
   z-index: 1;
   transition: transform 0.7s ease;

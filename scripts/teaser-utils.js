@@ -1,6 +1,7 @@
 import { addToCart } from './api.js';
 import { loadCSS } from './aem.js';
 import { formatPriceInINR } from './currency.js';
+import { getProductPresentation } from './product-utils.js';
 
 let productTeaserStylesPromise;
 
@@ -43,14 +44,7 @@ export function renderProductCard(product) {
   const card = document.createElement('div');
   card.className = 'product-teaser-card';
 
-  const discount = product.discountPercentage > 0
-    ? Math.round(product.discountPercentage)
-    : 0;
-  const originalPrice = discount > 0
-    ? (product.price / (1 - discount / 100)).toFixed(2)
-    : null;
-  const stars = '★'.repeat(Math.round(product.rating))
-    + '☆'.repeat(5 - Math.round(product.rating));
+  const { discount, originalPrice, stars } = getProductPresentation(product);
 
   // Use best available image
   const imgSrc = product.thumbnail

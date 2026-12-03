@@ -14,10 +14,6 @@
   width: 100%;
 }
 
-.promo-grid > .promo-grid-wrapper {
-  box-sizing: border-box;
-}
-
 .promo-grid-track {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

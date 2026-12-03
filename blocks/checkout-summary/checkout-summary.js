@@ -2,6 +2,7 @@ import { readBlockConfig } from '../../scripts/aem.js';
 import { getItems, getTotals, clearCart } from '../../scripts/cart.js';
 import { fetchProductsByIds } from '../../scripts/api.js';
 import { convertUsdToInr, formatPriceInINR } from '../../scripts/currency.js';
+import escapeHTML from '../../scripts/utils.js';
 
 const INDIAN_STATES = [
   'Andhra Pradesh',
@@ -41,16 +42,6 @@ const INDIAN_STATES = [
   'Lakshadweep',
   'Puducherry',
 ];
-
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
-  }[character]));
-}
 
 function generateOrderId() {
   return `SE-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 6).toUpperCase()}`;

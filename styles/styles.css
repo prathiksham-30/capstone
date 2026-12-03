@@ -303,6 +303,43 @@ a:hover {
   text-decoration: underline;
 }
 
+.account-overview .account-eyebrow,
+.account-orders .account-orders-eyebrow {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.account-overview .account-quick-link-copy,
+.header .mini-cart-item-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.account-orders .account-orders-header,
+.checkout-summary .checkout-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.account-orders .account-order-btn-reorder:hover,
+.account-orders .account-orders-btn:hover,
+.search-results .search-submit:hover,
+.search-results .search-retry:hover,
+.search-results .search-browse-link:hover {
+  transform: translateY(-1px);
+  background: var(--color-accent-hover);
+  color: var(--color-white);
+  text-decoration: none;
+}
+
 /* ══════════════════════════════
    BUTTONS
    ══════════════════════════════ */
@@ -316,7 +353,6 @@ p.button-wrapper {
 
 a.button:any-link,
 button.button {
-  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -419,6 +455,17 @@ main img {
   inset: 0 !important;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* All image containers */
 .promo-grid-image,
 .product-teaser-image,
@@ -426,6 +473,14 @@ main img {
   position: relative;
   overflow: hidden;
   width: 100%;
+}
+
+.account-orders .account-order-item-img img,
+.checkout-summary .checkout-item-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ══════════════════════════════
@@ -498,13 +553,6 @@ main > .section.product-teaser-container {
 .product-teaser-container .product-teaser-image {
   aspect-ratio: 1 / 1;
   background: var(--color-bg-card);
-}
-
-.product-teaser-container .product-teaser-image img {
-  object-fit: contain !important;
-  object-position: center !important;
-  padding: 1rem !important;
-  box-sizing: border-box;
 }
 
 .product-teaser-container .product-teaser-info {

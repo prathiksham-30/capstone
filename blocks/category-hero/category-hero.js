@@ -1,4 +1,5 @@
 import { fetchProductsByApiCategory } from '../../scripts/api.js';
+import { getProductWithBestImage } from '../../scripts/product-utils.js';
 
 function getConfig(block) {
   const rows = [...block.querySelectorAll(':scope > div')];
@@ -63,8 +64,7 @@ export default async function decorate(block) {
 
     if (isDark) {
       const products = await fetchProductsByApiCategory(config.category, 1);
-      const product = products.find((item) => item.images?.length) || products[0];
-      const imageUrl = product?.images?.[0] || product?.thumbnail;
+      const { image: imageUrl } = getProductWithBestImage(products);
       if (imageUrl) {
         const background = document.createElement('div');
         background.className = 'category-hero-background';

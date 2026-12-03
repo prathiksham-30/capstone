@@ -2,32 +2,10 @@
   color: var(--color-text-strong);
 }
 
-.account-orders *,
-.account-orders *::before,
-.account-orders *::after {
-  box-sizing: border-box;
-}
-
 .account-orders .account-orders-inner {
   width: min(100% - 2rem, 1020px);
   margin: 0 auto;
   padding: 2rem 0 3.5rem;
-}
-
-.account-orders .account-orders-header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.5rem;
-}
-
-.account-orders .account-orders-eyebrow {
-  margin: 0;
-  color: var(--color-accent);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
 }
 
 .account-orders .account-orders-header h1 {
@@ -229,13 +207,6 @@
   text-decoration: none;
 }
 
-.account-orders .account-order-item-img img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .account-orders .account-order-item-info {
   min-width: 0;
 }
@@ -297,13 +268,7 @@
   margin-top: 0.4rem;
 }
 
-.account-orders .account-order-btn-reorder:hover,
-.account-orders .account-orders-btn:hover {
-  transform: translateY(-1px);
-  background: var(--color-accent-hover);
-  color: var(--color-white);
-  text-decoration: none;
-}
+
 
 .account-orders .account-order-no-items {
   margin: 0;
@@ -426,16 +391,5 @@
   .account-orders .account-order-item-total {
     grid-column: 2;
     justify-self: start;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .account-orders *,
-  .account-orders *::before,
-  .account-orders *::after {
-    scroll-behavior: auto !important;
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
   }
 }

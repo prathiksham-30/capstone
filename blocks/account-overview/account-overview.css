@@ -4,12 +4,6 @@
   color: var(--color-text-strong);
 }
 
-.account-overview *,
-.account-overview *::before,
-.account-overview *::after {
-  box-sizing: border-box;
-}
-
 .account-overview .account-overview-inner {
   display: grid;
   max-width: 1320px;
@@ -137,14 +131,6 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.25rem 0 0.35rem;
-}
-
-.account-overview .account-eyebrow {
-  margin: 0;
-  color: var(--color-accent);
-  font-size: 0.68rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
 }
 
 .account-overview .account-page-heading h1 {
@@ -502,12 +488,7 @@
   font-size: 1.05rem;
 }
 
-.account-overview .account-quick-link-copy {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 0.2rem;
-}
+
 
 .account-overview .account-quick-link strong {
   font-size: 0.8rem;

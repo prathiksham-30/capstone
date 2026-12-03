@@ -1,4 +1,5 @@
 import { fetchProductsByApiCategory } from '../../scripts/api.js';
+import { getProductWithBestImage } from '../../scripts/product-utils.js';
 
 export default async function decorate(block) {
   const rows = [...block.querySelectorAll(':scope > div')];
@@ -15,8 +16,7 @@ export default async function decorate(block) {
 
   // Fetch product image from API
   const products = await fetchProductsByApiCategory(category, 5);
-  const product = products.find((p) => p.images?.length > 0) || products[0];
-  const image = product?.images?.[0] || product?.thumbnail || '';
+  const { image } = getProductWithBestImage(products);
 
   block.innerHTML = '';
 

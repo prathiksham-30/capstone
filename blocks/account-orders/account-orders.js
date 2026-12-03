@@ -5,16 +5,7 @@ import {
   getOrders,
   getStatusColor,
 } from '../../scripts/account.js';
-
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
-  }[character]));
-}
+import escapeHTML from '../../scripts/utils.js';
 
 function renderOrderItem(order, item) {
   const name = escapeHTML(item.name || `Product ${item.id}`);

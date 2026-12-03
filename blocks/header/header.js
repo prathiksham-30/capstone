@@ -2,6 +2,7 @@ import { getMetadata } from '../../scripts/aem.js';
 import { getCount, getItems, getTotals } from '../../scripts/cart.js';
 import { fetchProductsByIds } from '../../scripts/api.js';
 import { formatPriceInINR } from '../../scripts/currency.js';
+import escapeHTML from '../../scripts/utils.js';
 import { loadFragment } from '../fragment/fragment.js';
 
 const isDesktop = window.matchMedia('(min-width: 900px)');
@@ -80,16 +81,6 @@ function updateCartCount() {
     countEl.textContent = count;
     countEl.dataset.cartCount = count;
   }
-}
-
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
-  }[character]));
 }
 
 function getSafeImageUrl(value) {

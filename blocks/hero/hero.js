@@ -1,5 +1,6 @@
 import { fetchProductsByApiCategory } from '../../scripts/api.js';
 import { formatPriceInINR } from '../../scripts/currency.js';
+import { getProductWithBestImage } from '../../scripts/product-utils.js';
 
 function getCategoryTitle(category) {
   const titles = {
@@ -100,13 +101,12 @@ export default async function decorate(block) {
   const slidesData = await Promise.all(
     slideConfig.map(async (config) => {
       const products = await fetchProductsByApiCategory(config.category, 1);
-      // Pick product with best image (use images array not just thumbnail)
-      const product = products.find((p) => p.images?.length > 0) || products[0];
+      const { product, image } = getProductWithBestImage(products);
       return {
         ...config,
         title: getCategoryTitle(config.category),
         subtitle: getCategorySubtitle(config.category),
-        image: product?.images?.[0] || product?.thumbnail || '',
+        image,
         productTitle: product?.title || '',
         productPrice: product?.price || '',
         productBrand: product?.brand || '',

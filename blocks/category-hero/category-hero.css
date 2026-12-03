@@ -50,7 +50,6 @@
   align-items: center;
   width: 100%;
   min-height: 340px;
-  box-sizing: border-box;
   overflow: hidden;
   padding: clamp(2.5rem, 7vw, 5rem);
   border: 0;

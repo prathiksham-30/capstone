@@ -3,16 +3,7 @@ import {
 } from '../../scripts/cart.js';
 import { fetchProductsByIds } from '../../scripts/api.js';
 import { formatPriceInINR, USD_TO_INR_RATE } from '../../scripts/currency.js';
-
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;',
-  }[character]));
-}
+import escapeHTML from '../../scripts/utils.js';
 
 async function enrichCartItems(items) {
   if (!items.length) return [];
