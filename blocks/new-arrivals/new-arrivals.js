@@ -11,13 +11,14 @@ export default async function decorate(block) {
     if (key && value) config[key] = value;
   });
 
-  const limit = parseInt(config.limit, 10) || 8;
+  const parsedLimit = Number.parseInt(config.limit, 10);
+  const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 6;
 
   showLoading(block);
   await loadProductTeaserStyles();
 
   // New arrivals = latest products (highest ID = most recently added)
-  const data = await fetchAllProducts(100);
+  const data = await fetchAllProducts(0);
   const products = (data.products || [])
     .sort((a, b) => b.id - a.id) // highest ID = newest
     .slice(0, limit);

@@ -11,20 +11,17 @@ export default async function decorate(block) {
     if (key && value) config[key] = value;
   });
 
-  const limit = parseInt(config.limit, 10) || 8;
+  const parsedLimit = Number.parseInt(config.limit, 10);
+  const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 6;
 
   showLoading(block);
   await loadProductTeaserStyles();
 
-  // Best sellers = highest rated + most reviewed products
-  const data = await fetchAllProducts(100);
+  // Best sellers are the highest-rated products across the full catalog.
+  const data = await fetchAllProducts(0);
   const products = (data.products || [])
     .filter((p) => p.rating >= 4.5)
-    .sort((a, b) => {
-      // Sort by rating first, then by review count
-      if (b.rating !== a.rating) return b.rating - a.rating;
-      return (b.reviews?.length || 0) - (a.reviews?.length || 0);
-    })
+    .sort((a, b) => b.rating - a.rating)
     .slice(0, limit);
 
   if (!products.length) {

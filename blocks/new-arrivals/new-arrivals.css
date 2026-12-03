@@ -168,6 +168,17 @@ main > .section.new-arrivals-container > .new-arrivals-wrapper {
   content: 'NEW ';
 }
 
+.new-arrivals.centered .new-arrivals-grid {
+  max-width: 960px;
+  margin-inline: auto;
+  justify-items: center;
+}
+
+.new-arrivals.centered .new-arrivals-grid .product-teaser-card {
+  width: 100%;
+  max-width: 280px;
+}
+
 @media (width <= 1000px) {
   main > .section.new-arrivals-container {
     grid-template-columns: 1fr;

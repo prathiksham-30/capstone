@@ -11,18 +11,29 @@
 
 .promo-grid-wrapper {
   position: relative;
-  overflow: hidden;
   width: 100%;
 }
 
 .promo-grid > .promo-grid-wrapper {
   box-sizing: border-box;
-  padding: 0 48px;
 }
 
 .promo-grid-track {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 1.25rem;
+}
+
+.promo-grid.scroll .promo-grid-wrapper {
+  overflow: hidden;
+}
+
+.promo-grid.scroll > .promo-grid-wrapper {
+  padding: 0 48px;
+}
+
+.promo-grid.scroll .promo-grid-track {
+  display: flex;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
@@ -35,6 +46,10 @@
 }
 
 .promo-grid-card {
+  min-width: 0;
+}
+
+.promo-grid.scroll .promo-grid-card {
   flex: 0 0 calc(25% - 1rem);
   scroll-snap-align: start;
   overflow: visible;
@@ -104,6 +119,13 @@
   line-height: 1.4;
 }
 
+.promo-grid-description {
+  margin: 0.3rem 0 0;
+  color: #666;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
 .promo-grid-link:hover .promo-grid-title {
   color: #e94560;
 }
@@ -145,17 +167,20 @@
 
 /* Responsive */
 @media (max-width: 1199px) and (min-width: 900px) {
-  .promo-grid-card { flex: 0 0 calc(33.333% - 1rem); }
+  .promo-grid-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .promo-grid.scroll .promo-grid-card { flex: 0 0 calc(33.333% - 1rem); }
 }
 
 @media (max-width: 899px) and (min-width: 540px) {
   .promo-grid { padding: 0 clamp(1rem, 2.5vw, 2rem); }
-  .promo-grid-card { flex: 0 0 calc(50% - 0.75rem); }
+  .promo-grid-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .promo-grid.scroll .promo-grid-card { flex: 0 0 calc(50% - 0.75rem); }
 }
 
 @media (max-width: 539px) {
   .promo-grid { padding: 0 1rem; }
-  .promo-grid > .promo-grid-wrapper { padding: 0 42px; }
-  .promo-grid-card { flex: 0 0 72vw; }
-  .promo-grid-arrow { width: 36px; height: 36px; }
+  .promo-grid-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .promo-grid.scroll > .promo-grid-wrapper { padding: 0 42px; }
+  .promo-grid.scroll .promo-grid-card { flex: 0 0 72vw; }
+  .promo-grid.scroll .promo-grid-arrow { width: 36px; height: 36px; }
 }

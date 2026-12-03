@@ -168,6 +168,17 @@ main > .section.best-sellers-container > .best-sellers-wrapper {
   content: '★ ';
 }
 
+.best-sellers.centered .best-sellers-grid {
+  max-width: 960px;
+  margin-inline: auto;
+  justify-items: center;
+}
+
+.best-sellers.centered .best-sellers-grid .product-teaser-card {
+  width: 100%;
+  max-width: 280px;
+}
+
 @media (width <= 1000px) {
   main > .section.best-sellers-container {
     grid-template-columns: 1fr;

@@ -55,7 +55,7 @@ function getCategorySubtitle(category) {
   return subtitles[category] || 'Discover top-rated products at ShopEdge.';
 }
 
-const FEATURED_CATEGORIES = [
+const DEFAULT_CATEGORIES = [
   'womens-dresses',
   'smartphones',
   'mens-shoes',
@@ -74,19 +74,33 @@ const CTA_LABELS = {
 };
 const SLIDE_ACCENTS = ['#e94560', '#1a1a2e', '#c0a060', '#2c3e50'];
 
-const SLIDE_CONFIG = FEATURED_CATEGORIES.map((category, index) => ({
-  category,
-  cta: CTA_LABELS[category] || 'Shop Now',
-  link: `/category/${category}`,
-  accent: SLIDE_ACCENTS[index % SLIDE_ACCENTS.length],
-}));
+function getSlideConfig(block) {
+  const categories = [...block.querySelectorAll(':scope > div')]
+    .map((row) => {
+      const cells = row.querySelectorAll(':scope > div');
+      const key = cells[0]?.textContent.trim().toLowerCase();
+      const value = cells[1]?.textContent.trim();
+      return key === 'category' ? value : null;
+    })
+    .filter(Boolean);
+  const slideCategories = categories.length ? categories : DEFAULT_CATEGORIES;
+
+  return slideCategories.map((category, index) => ({
+    category,
+    cta: CTA_LABELS[category] || 'Shop Now',
+    link: `/category/${category}`,
+    accent: SLIDE_ACCENTS[index % SLIDE_ACCENTS.length],
+  }));
+}
 
 export default async function decorate(block) {
+  const slideConfig = getSlideConfig(block);
+  const autoplayEnabled = block.classList.contains('autoplay');
   block.innerHTML = '<div class="hero-loading"></div>';
 
   // Fetch one product per slide for image
   const slidesData = await Promise.all(
-    SLIDE_CONFIG.map(async (config) => {
+    slideConfig.map(async (config) => {
       const products = await fetchProductsByApiCategory(config.category, 1);
       // Pick product with best image (use images array not just thumbnail)
       const product = products.find((p) => p.images?.length > 0) || products[0];
@@ -167,7 +181,9 @@ export default async function decorate(block) {
     allDots[current].classList.add('active');
   }
 
-  function start() { autoplay = setInterval(() => goTo(current + 1), 5000); }
+  function start() {
+    if (autoplayEnabled) autoplay = setInterval(() => goTo(current + 1), 5000);
+  }
   function stop() { clearInterval(autoplay); }
 
   prev.addEventListener('click', () => { stop(); goTo(current - 1); start(); });
@@ -176,5 +192,5 @@ export default async function decorate(block) {
     dot.addEventListener('click', () => { stop(); goTo(i); start(); });
   });
 
-  start();
+  if (autoplayEnabled) start();
 }
