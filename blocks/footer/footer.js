@@ -1,18 +1,21 @@
 import { loadFragment } from '../fragment/fragment.js';
 
 export default async function decorate(block) {
-  const footerMeta = document.querySelector('meta[name="footer"]');
-  const footerPath = footerMeta
-    ? new URL(footerMeta.content, window.location).pathname
-    : '/footer';
+  if (!block.firstElementChild) {
+    const footerMeta = document.querySelector('meta[name="footer"]');
+    const footerPath = footerMeta
+      ? new URL(footerMeta.content, window.location).pathname
+      : '/footer';
 
-  const fragment = await loadFragment(footerPath);
+    const fragment = await loadFragment(footerPath);
+    if (!fragment) throw new Error(`Unable to load footer fragment: ${footerPath}`);
 
-  block.textContent = '';
-  while (fragment.firstElementChild) block.append(fragment.firstElementChild);
+    while (fragment.firstElementChild) block.append(fragment.firstElementChild);
+  }
 
-  // Dynamic copyright year
-  const copyright = block.querySelector('.footer-bottom p');
+  const footerContent = block.querySelector('.footer') || block;
+  const bottomRow = footerContent.lastElementChild;
+  const copyright = bottomRow && bottomRow.querySelector('p');
   if (copyright) {
     copyright.innerHTML = copyright.innerHTML.replace(
       /\d{4}/,

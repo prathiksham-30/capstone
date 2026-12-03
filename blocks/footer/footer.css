@@ -10,3 +10,172 @@ footer .footer.dark {
   background: var(--color-bg-dark);
   color: var(--color-text-muted);
 }
+
+footer .footer .footer {
+  --footer-muted-color: var(--color-text-secondary);
+  --footer-heading-color: var(--color-text-strong);
+  --footer-brand-background: var(--color-surface-neutral);
+  --footer-bottom-background: var(--color-white);
+  --footer-social-border: var(--color-border-subtle);
+  --footer-social-hover-text: var(--color-accent);
+}
+
+footer .footer .footer.dark {
+  --footer-muted-color: var(--color-footer-muted);
+  --footer-heading-color: var(--color-white);
+  --footer-brand-background: var(--color-footer-brand-surface);
+  --footer-bottom-background: var(--color-footer-bottom-surface);
+  --footer-social-border: rgb(var(--color-white-rgb) / 15%);
+  --footer-social-hover-text: var(--color-white);
+}
+
+footer .footer .footer > div:first-child {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr 1fr;
+  align-items: flex-start;
+  gap: 3rem;
+  padding: 3rem 4rem;
+  background: var(--footer-brand-background);
+}
+
+footer .footer .footer > div:last-child {
+  padding: 1.25rem 4rem;
+  background: var(--footer-bottom-background);
+}
+
+footer .footer .footer > div:last-child > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+footer .footer .footer > div:last-child p {
+  margin: 0;
+  color: var(--footer-muted-color);
+  font-size: 0.85rem;
+}
+
+footer .footer .footer > div:last-child ul {
+  display: flex;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer .footer .footer > div:last-child ul li a {
+  color: var(--footer-muted-color);
+  font-size: 0.85rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+footer .footer .footer > div:last-child ul li a:hover {
+  color: var(--color-accent);
+}
+
+footer .footer .footer > div:first-child > div {
+  display: flex;
+  flex-direction: column;
+}
+
+footer .footer .footer > div:first-child > div:first-child h2 {
+  margin: 0 0 0.75rem;
+  color: var(--color-accent);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+footer .footer .footer > div:first-child > div:first-child p {
+  margin: 0 0 1.5rem;
+  color: var(--footer-muted-color);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+footer .footer .footer > div:first-child > div:first-child ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer .footer .footer > div:first-child > div:not(:first-child) h3 {
+  display: inline-block;
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--color-accent);
+  color: var(--footer-heading-color);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+footer .footer .footer > div:first-child > div:not(:first-child) ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+footer .footer .footer > div:first-child > div:not(:first-child) ul li a {
+  color: var(--footer-muted-color);
+  font-size: 0.88rem;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+footer .footer .footer > div:first-child > div:first-child ul li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--footer-social-border);
+  border-radius: 20px;
+  color: var(--footer-muted-color);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+footer .footer .footer > div:first-child > div:not(:first-child) ul li a:hover {
+  color: var(--color-accent);
+}
+
+footer .footer .footer > div:first-child > div:first-child ul li a:hover {
+  border-color: var(--color-accent);
+  background: rgb(var(--color-accent-rgb) / 20%);
+  color: var(--footer-social-hover-text);
+}
+
+@media (width <= 1024px) {
+  footer .footer .footer > div:first-child {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    padding: 2.5rem 2rem;
+  }
+}
+
+@media (width <= 540px) {
+  footer .footer .footer > div:first-child {
+    grid-template-columns: 1fr;
+  }
+
+  footer .footer .footer > div:last-child {
+    padding: 1.25rem 2rem;
+  }
+
+  footer .footer .footer > div:last-child > div {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
