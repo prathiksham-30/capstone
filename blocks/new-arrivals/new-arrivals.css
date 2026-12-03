@@ -170,13 +170,23 @@ main > .section.new-arrivals-container > .new-arrivals-wrapper {
 
 .new-arrivals.centered .new-arrivals-grid {
   max-width: 960px;
-  margin-inline: auto;
+  margin: 0 auto;
+  justify-content: center;
   justify-items: center;
 }
 
 .new-arrivals.centered .new-arrivals-grid .product-teaser-card {
   width: 100%;
   max-width: 280px;
+}
+
+.new-arrivals-intro.centered {
+  align-items: center;
+  text-align: center;
+}
+
+.new-arrivals-intro.centered .new-arrivals-cta {
+  align-self: center;
 }
 
 @media (width <= 1000px) {

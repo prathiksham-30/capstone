@@ -170,13 +170,23 @@ main > .section.best-sellers-container > .best-sellers-wrapper {
 
 .best-sellers.centered .best-sellers-grid {
   max-width: 960px;
-  margin-inline: auto;
+  margin: 0 auto;
+  justify-content: center;
   justify-items: center;
 }
 
 .best-sellers.centered .best-sellers-grid .product-teaser-card {
   width: 100%;
   max-width: 280px;
+}
+
+.best-sellers-intro.centered {
+  align-items: center;
+  text-align: center;
+}
+
+.best-sellers-intro.centered .best-sellers-cta {
+  align-self: center;
 }
 
 @media (width <= 1000px) {

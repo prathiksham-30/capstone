@@ -5,6 +5,46 @@ import { createProductSortSelect, sortProducts } from '../../scripts/teaser-util
 
 const SHOPEDGE_CATEGORIES = ['all', 'shoes', 'clothing', 'accessories', 'gadgets', 'beauty', 'home-living', 'groceries'];
 
+function getConfig(block) {
+  const rows = [...block.querySelectorAll(':scope > div')];
+  const firstCells = [...(rows[0]?.querySelectorAll(':scope > div') || [])];
+  const firstValues = firstCells.map((cell) => cell.textContent.trim());
+  const headers = firstValues.map((value) => value.toLowerCase());
+  const categoryIndex = headers.indexOf('category');
+  const apiSlugIndex = headers.indexOf('api-slug');
+  const limitIndex = headers.indexOf('limit');
+
+  if (rows.length > 1 && categoryIndex >= 0 && apiSlugIndex >= 0 && limitIndex >= 0) {
+    const values = [...rows[1].querySelectorAll(':scope > div')].map((cell) => cell.textContent.trim());
+    return {
+      category: values[categoryIndex],
+      apiSlug: values[apiSlugIndex],
+      limit: values[limitIndex],
+    };
+  }
+
+  if (firstCells.length >= 3) {
+    return {
+      category: firstValues[0],
+      apiSlug: firstValues[1],
+      limit: firstValues[2],
+    };
+  }
+
+  const config = {};
+  rows.forEach((row) => {
+    const cells = [...row.querySelectorAll(':scope > div')];
+    const key = cells[0]?.textContent.trim().toLowerCase();
+    const value = cells[1]?.textContent.trim();
+    if (key && value) config[key] = value;
+  });
+  return {
+    category: config.category,
+    apiSlug: config['api-slug'],
+    limit: config.limit,
+  };
+}
+
 function renderCard(product, category) {
   const card = document.createElement('div');
   card.className = 'product-teaser-card';
@@ -83,15 +123,13 @@ function renderCard(product, category) {
 }
 
 export default async function decorate(block) {
-  const config = {};
-  [...block.querySelectorAll(':scope > div')].forEach((row) => {
-    const key = row.children[0]?.textContent.trim().toLowerCase();
-    const value = row.children[1]?.textContent.trim();
-    if (key && value) config[key] = value;
-  });
-
-  const category = config.category || 'all';
-  const limit = parseInt(config.limit, 10) || 12;
+  const config = getConfig(block);
+  const configuredCategory = config.category?.toLowerCase() === 'category'
+    ? ''
+    : config.category;
+  const category = configuredCategory || config.apiSlug || 'all';
+  const parsedLimit = Number.parseInt(config.limit, 10);
+  const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 20;
 
   // Auto-detect category from current product (for PDP related products)
   let resolvedCategory = category;
@@ -121,9 +159,10 @@ export default async function decorate(block) {
 
   // Fetch more when filtering so we have enough after filtering
   const fetchLimit = (brandFilter || tagFilter) ? 200 : limit;
-  const fetchedProducts = SHOPEDGE_CATEGORIES.includes(resolvedCategory)
-    ? await fetchProductsByCategory(resolvedCategory, fetchLimit)
-    : await fetchProductsByApiCategory(resolvedCategory, fetchLimit);
+  const fetchCategory = config.apiSlug || resolvedCategory;
+  const fetchedProducts = SHOPEDGE_CATEGORIES.includes(fetchCategory)
+    ? await fetchProductsByCategory(fetchCategory, fetchLimit)
+    : await fetchProductsByApiCategory(fetchCategory, fetchLimit);
 
   // ✅ Apply brand filter
   let products = fetchedProducts.filter((product) => (
