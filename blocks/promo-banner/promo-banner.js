@@ -3,14 +3,24 @@ import { getProductWithBestImage } from '../../scripts/product-utils.js';
 
 export default async function decorate(block) {
   const rows = [...block.querySelectorAll(':scope > div')];
-
-  // Parse config: category, title, description, cta text, cta link
-  const cols = [...(rows[0]?.querySelectorAll(':scope > div') || [])];
-  const category = cols[1]?.textContent.trim() || 'womens-dresses';
-  const title = cols[2]?.textContent.trim() || 'End of Season Sale';
-  const description = cols[3]?.textContent.trim() || 'Up to 50% off on selected items.';
-  const ctaText = cols[4]?.textContent.trim() || 'Shop Now';
-  const ctaLink = cols[5]?.textContent.trim() || '/category/all';
+  const cells = [...(rows[0]?.querySelectorAll(':scope > div') || [])];
+  const content = cells.find((cell) => cell.querySelector('h2, h3'));
+  const categoryCell = cells.find((cell) => /^category\s*:/i.test(cell.textContent.trim()));
+  let category = categoryCell?.textContent.trim().replace(/^category\s*:\s*/i, '') || '';
+  if (!category && cells[0]?.textContent.trim().toLowerCase() === 'category') {
+    category = cells[1]?.textContent.trim() || '';
+  }
+  if (!category) category = 'womens-dresses';
+  const link = content?.querySelector('a');
+  const title = content?.querySelector('h2, h3')?.textContent.trim()
+    || cells[2]?.textContent.trim()
+    || 'End of Season Sale';
+  const description = [...(content?.querySelectorAll('p') || [])]
+    .find((paragraph) => !paragraph.querySelector('a'))?.textContent.trim()
+    || cells[3]?.textContent.trim()
+    || 'Up to 50% off on selected items.';
+  const ctaText = link?.textContent.trim() || cells[4]?.textContent.trim() || 'Shop Now';
+  const ctaLink = link?.getAttribute('href') || cells[5]?.textContent.trim() || '/category/all';
 
   block.innerHTML = '<div class="promo-banner-loading"></div>';
 
