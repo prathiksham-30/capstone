@@ -1,4 +1,5 @@
 import { searchProducts } from '../../scripts/api.js';
+import { searchPages } from '../../scripts/query-index.js';
 import {
   createProductSortSelect,
   loadProductTeaserStyles,
@@ -6,7 +7,7 @@ import {
   sortProducts,
 } from '../../scripts/teaser-utils.js';
 
-function renderSearchHeader(query, count) {
+function renderSearchHeader(query, count, hasProducts) {
   const header = document.createElement('div');
   header.className = 'search-results-header';
 
@@ -19,11 +20,55 @@ function renderSearchHeader(query, count) {
   queryLabel.textContent = `for “${query}”`;
   countLabel.append(resultCount, queryLabel);
 
-  const sort = createProductSortSelect('Sort search results', 'search-sort');
-  sort.id = 'search-sort';
-
-  header.append(countLabel, sort);
+  let sort;
+  if (hasProducts) {
+    sort = createProductSortSelect('Sort product results', 'search-sort');
+    sort.id = 'search-sort';
+    header.append(countLabel, sort);
+  } else {
+    header.append(countLabel);
+  }
   return { header, sort };
+}
+
+function renderPageResults(pages) {
+  const section = document.createElement('section');
+  section.className = 'search-pages';
+  const heading = document.createElement('h2');
+  heading.className = 'search-pages-heading';
+  heading.textContent = 'Pages';
+  const list = document.createElement('ul');
+  list.className = 'search-pages-list';
+
+  pages.forEach((page) => {
+    if (typeof page.path !== 'string'
+        || !page.path.startsWith('/')
+        || typeof page.title !== 'string'
+        || !page.title.trim()) return;
+    const url = new URL(page.path, window.location.origin);
+    if (url.origin !== window.location.origin) return;
+
+    const item = document.createElement('li');
+    item.className = 'search-page-item';
+    const link = document.createElement('a');
+    link.className = 'search-page-link';
+    link.href = url.pathname + url.search + url.hash;
+    link.textContent = page.title.replace(/\s*\|\s*ShopEdge\s*$/i, '').trim();
+    item.append(link);
+
+    if (typeof page.description === 'string' && page.description.trim()) {
+      const description = document.createElement('p');
+      description.className = 'search-page-description';
+      description.textContent = page.description.trim();
+      item.append(description);
+    }
+
+    list.append(item);
+  });
+
+  if (!list.childElementCount) return null;
+  section.append(heading, list);
+  return section;
 }
 
 function renderPlaceholder(resultsArea) {
@@ -134,26 +179,58 @@ export default async function decorate(block) {
     resultsArea.querySelector('strong').textContent = query;
 
     try {
-      const products = await searchProducts(query, 20);
+      const [productsResult, pagesResult] = await Promise.allSettled([
+        searchProducts(query, 20),
+        searchPages(query),
+      ]);
       if (requestId !== latestRequest) return;
 
-      if (!products.length) {
+      const productSearchFailed = productsResult.status === 'rejected';
+      const pageSearchFailed = pagesResult.status === 'rejected';
+      if (productSearchFailed && pageSearchFailed) {
+        throw productsResult.reason;
+      }
+
+      const products = productsResult.status === 'fulfilled' ? productsResult.value : [];
+      const pages = pagesResult.status === 'fulfilled' ? pagesResult.value : [];
+      const pageResults = renderPageResults(pages);
+      if (!products.length && !pageResults) {
+        if (productSearchFailed || pageSearchFailed) {
+          throw productSearchFailed ? productsResult.reason : pagesResult.reason;
+        }
         showNoResults(query);
         return;
       }
 
-      const { header, sort } = renderSearchHeader(query, products.length);
-      const grid = document.createElement('div');
-      grid.className = 'product-teaser-grid';
-      grid.id = 'search-grid';
+      const { header, sort } = renderSearchHeader(
+        query,
+        products.length + (pageResults ? pageResults.querySelectorAll('.search-page-item').length : 0),
+        products.length > 0,
+      );
+      const content = [header];
 
-      const renderGrid = (list) => {
-        grid.replaceChildren(...list.map((product) => renderProductCard(product)));
-      };
+      if (products.length) {
+        const grid = document.createElement('div');
+        grid.className = 'product-teaser-grid';
+        grid.id = 'search-grid';
 
-      renderGrid(products);
-      resultsArea.replaceChildren(header, grid);
-      sort.addEventListener('change', () => renderGrid(sortProducts(products, sort.value)));
+        const renderGrid = (list) => {
+          grid.replaceChildren(...list.map((product) => renderProductCard(product)));
+        };
+
+        renderGrid(products);
+        content.push(grid);
+        sort.addEventListener('change', () => renderGrid(sortProducts(products, sort.value)));
+      }
+      if (pageResults) content.push(pageResults);
+      if (productSearchFailed || pageSearchFailed) {
+        const notice = document.createElement('p');
+        notice.className = 'search-partial-error';
+        notice.setAttribute('role', 'status');
+        notice.textContent = 'Some results could not be loaded. Try again to see all matches.';
+        content.push(notice);
+      }
+      resultsArea.replaceChildren(...content);
     } catch {
       if (requestId !== latestRequest) return;
       resultsArea.innerHTML = `

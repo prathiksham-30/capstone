@@ -2,6 +2,7 @@ import { getMetadata } from '../../scripts/aem.js';
 import { getCount, getItems, getTotals } from '../../scripts/cart.js';
 import { fetchProductsByIds } from '../../scripts/api.js';
 import { formatPriceInINR } from '../../scripts/currency.js';
+import { getPagesByPath } from '../../scripts/query-index.js';
 import escapeHTML from '../../scripts/utils.js';
 import { loadFragment } from '../fragment/fragment.js';
 
@@ -107,6 +108,28 @@ function decorateMegaMenuList(list) {
   list.querySelectorAll('p').forEach((label) => {
     label.classList.add('mega-menu-nav-label');
   });
+}
+
+function createCategoryLinks(pages) {
+  const list = document.createElement('ul');
+  const seenPaths = new Set();
+  pages.forEach((page) => {
+    if (typeof page.path !== 'string'
+        || !page.path.startsWith('/category/')
+        || typeof page.title !== 'string'
+        || !page.title.trim()) return;
+    const path = page.path.split(/[?#]/)[0].replace(/\/+$/, '');
+    if (seenPaths.has(path)) return;
+    seenPaths.add(path);
+
+    const item = document.createElement('li');
+    const link = document.createElement('a');
+    link.href = path;
+    link.textContent = page.title.replace(/\s*\|\s*ShopEdge\s*$/i, '').trim();
+    item.append(link);
+    list.append(item);
+  });
+  return list;
 }
 
 function buildMiniCart(navWrapper) {
@@ -338,6 +361,22 @@ export default async function decorate(block) {
       const label = item.querySelector(':scope > p > a, :scope > a');
       return label?.textContent.trim() === 'All Categories';
     });
+
+    if (allCategories) {
+      try {
+        const categoryPages = await getPagesByPath('/category/');
+        const categoryList = createCategoryLinks(categoryPages);
+        const existingList = allCategories.querySelector(':scope > ul');
+        if (categoryList.childElementCount) {
+          if (existingList) existingList.replaceWith(categoryList);
+          else allCategories.append(categoryList);
+        }
+      } catch (error) {
+        // Keep authored category links available if the query index cannot be loaded.
+        // eslint-disable-next-line no-console
+        console.warn('Unable to load category links from the query index', error);
+      }
+    }
 
     if (allCategories && !allCategories.querySelector(':scope > ul')) {
       const categoryList = document.createElement('ul');

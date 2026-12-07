@@ -210,6 +210,51 @@
   overflow-wrap: anywhere;
 }
 
+.search-results .search-pages {
+  margin-top: 2rem;
+}
+
+.search-results .search-pages-heading {
+  margin: 0 0 0.75rem;
+  color: var(--color-text-strong);
+  font-size: 1.25rem;
+}
+
+.search-results .search-pages-list {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-results .search-page-item {
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 10px;
+  background: var(--color-white);
+}
+
+.search-results .search-page-link {
+  color: var(--color-text-strong);
+  font-weight: 700;
+}
+
+.search-results .search-page-link:hover {
+  color: var(--color-accent);
+}
+
+.search-results .search-page-description {
+  margin: 0.35rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.88rem;
+}
+
+.search-results .search-partial-error {
+  color: var(--color-status-error);
+  font-size: 0.88rem;
+}
+
 .search-results .search-sort {
   min-height: 42px;
   max-width: 100%;
