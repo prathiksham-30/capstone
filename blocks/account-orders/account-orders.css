@@ -47,7 +47,7 @@
 
 .account-orders .account-order-card {
   overflow: hidden;
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 14px;
   background: var(--color-white);
   box-shadow: 0 6px 24px var(--color-shadow-account);
@@ -55,7 +55,7 @@
 }
 
 .account-orders .account-order-card:hover {
-  border-color: var(--color-account-card-hover-border);
+  border-color: var(--color-border-control);
   box-shadow: 0 10px 28px rgb(var(--color-text-strong-rgb) / 7%);
 }
 
@@ -132,7 +132,7 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.55rem 0.8rem;
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   background: var(--color-white);
   color: var(--color-text-secondary-strong);
@@ -146,14 +146,14 @@
 
 .account-orders .account-order-toggle:hover {
   border-color: var(--color-accent);
-  background: var(--color-surface-accent-subtle);
+  background: var(--color-surface-accent);
   color: var(--color-accent);
 }
 
 .account-orders .account-order-items-detail {
   padding: 1rem 1.25rem 1.1rem;
-  border-top: 1px solid var(--color-border-subtle);
-  background: var(--color-account-order-detail-surface);
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-subtle);
 }
 
 .account-orders .account-order-items-detail[hidden] {
@@ -191,7 +191,7 @@
   align-items: center;
   gap: 0.85rem;
   padding: 0.8rem 0;
-  border-top: 1px solid var(--color-account-order-item-border);
+  border-top: 1px solid var(--color-border);
 }
 
 .account-orders .account-order-item-img {
@@ -200,10 +200,10 @@
   height: 58px;
   place-items: center;
   overflow: hidden;
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 9px;
   background: var(--color-white);
-  color: var(--color-text-muted-contrast);
+  color: var(--color-text-muted);
   text-decoration: none;
 }
 
@@ -243,7 +243,7 @@
   justify-content: flex-end;
   margin-top: 0.5rem;
   padding-top: 0.9rem;
-  border-top: 1px solid var(--color-border-subtle);
+  border-top: 1px solid var(--color-border);
 }
 
 .account-orders .account-order-btn-reorder,
@@ -285,7 +285,7 @@
   justify-content: center;
   gap: 0.8rem;
   padding: 2rem;
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 14px;
   background: var(--color-white);
   box-shadow: 0 6px 24px var(--color-shadow-account);

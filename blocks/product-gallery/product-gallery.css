@@ -9,7 +9,7 @@ main > .section > .product-gallery-wrapper {
   border: 1px solid var(--color-border);
   border-radius: 14px;
   background: var(--color-white);
-  box-shadow: 0 4px 18px var(--color-shadow-minimal);
+  box-shadow: 0 4px 18px var(--color-shadow-card);
 }
 
 .product-gallery-inner h3 {
@@ -30,9 +30,9 @@ main > .section > .product-gallery-wrapper {
 .product-gallery-item {
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  border: 1px solid var(--color-border-product);
+  border: 1px solid var(--color-border);
   border-radius: 10px;
-  background: var(--color-surface-neutral);
+  background: var(--color-surface-subtle);
   cursor: pointer;
 }
 

@@ -11,7 +11,7 @@ main > .section.promo-banner-container {
 
 .promo-banner-loading {
   height: 320px;
-  background: linear-gradient(90deg, var(--color-surface-loading) 25%, var(--color-surface-skeleton-alt) 50%, var(--color-surface-loading) 75%);
+  background: linear-gradient(90deg, var(--color-surface-subtle) 25%, var(--color-surface-skeleton-alt) 50%, var(--color-surface-subtle) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: 20px;

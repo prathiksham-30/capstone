@@ -9,14 +9,14 @@ main > .section > .product-specs-wrapper {
   border: 1px solid var(--color-border);
   border-radius: 14px;
   background: var(--color-white);
-  box-shadow: 0 4px 18px var(--color-shadow-minimal);
+  box-shadow: 0 4px 18px var(--color-shadow-card);
 }
 
 .product-specs-inner h3 {
   margin: 0;
   padding: 1.25rem 1.5rem;
   border-bottom: 1px solid var(--color-border);
-  background: var(--color-surface-neutral);
+  background: var(--color-surface-subtle);
   color: var(--color-commerce-ink);
   font-size: 1.25rem;
   font-weight: 700;
@@ -29,7 +29,7 @@ main > .section > .product-specs-wrapper {
 }
 
 .product-specs-table tr {
-  border-bottom: 1px solid var(--color-border-product);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .product-specs-table tr:last-child {
@@ -37,7 +37,7 @@ main > .section > .product-specs-wrapper {
 }
 
 .product-specs-table tr:nth-child(even) {
-  background: var(--color-product-specs-surface);
+  background: var(--color-surface-subtle);
 }
 
 .product-specs-table th {

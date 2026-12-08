@@ -1,6 +1,6 @@
 .category-hero {
   padding: 1.75rem clamp(1.25rem, 3vw, 2.5rem);
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   background: var(--color-bg-dark);
   color: var(--color-text-light);
@@ -111,7 +111,7 @@
 
 .category-hero.light,
 .category-hero-container .category-hero.light {
-  background-color: var(--color-surface-product);
+  background-color: var(--color-surface-subtle);
   color: var(--color-text);
 }
 

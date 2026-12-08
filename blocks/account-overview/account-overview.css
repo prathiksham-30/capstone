@@ -18,7 +18,7 @@
 .account-overview .account-section,
 .account-overview .account-stat,
 .account-overview .account-quick-link {
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 14px;
   background: var(--color-white);
   box-shadow: 0 6px 24px var(--color-shadow-account);
@@ -48,7 +48,7 @@
   place-items: center;
   margin-bottom: 0.8rem;
   border-radius: 50%;
-  background: linear-gradient(140deg, var(--color-account-gradient-start), var(--color-account-gradient-end) 60%, var(--color-text-strong));
+  background: linear-gradient(140deg, var(--color-account-gradient-start), var(--color-accent-hover-strong) 60%, var(--color-text-strong));
   color: var(--color-white);
   font-size: 1.35rem;
   font-weight: 800;
@@ -81,7 +81,7 @@
   flex-direction: column;
   gap: 0.3rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--color-border-subtle);
+  border-top: 1px solid var(--color-border);
 }
 
 .account-overview .account-nav-link {
@@ -91,7 +91,7 @@
   gap: 0.7rem;
   padding: 0.65rem 0.75rem;
   border-radius: 8px;
-  color: var(--color-account-text-secondary);
+  color: var(--color-text-body);
   font-size: 0.88rem;
   font-weight: 600;
   text-decoration: none;
@@ -102,7 +102,7 @@
   display: grid;
   width: 24px;
   place-items: center;
-  color: var(--color-account-text-muted);
+  color: var(--color-text-muted-secondary);
   font-size: 1.05rem;
 }
 
@@ -234,7 +234,7 @@
   gap: 0.8rem;
   margin-bottom: 1rem;
   padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border);
 }
 
 .account-overview .account-section-header h2 {
@@ -259,8 +259,8 @@
 }
 
 .account-overview .account-recent-order:hover {
-  border-color: var(--color-account-error-border);
-  background: var(--color-surface-accent-subtle);
+  border-color: var(--color-checkout-error-border);
+  background: var(--color-surface-accent);
   text-decoration: none;
 }
 
@@ -327,7 +327,7 @@
   grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
   gap: 1rem;
   padding: 0.8rem 0;
-  border-bottom: 1px solid var(--color-account-border-muted);
+  border-bottom: 1px solid var(--color-border);
   font-size: 0.88rem;
 }
 
@@ -351,10 +351,10 @@
   align-items: center;
   justify-content: center;
   padding: 0.45rem 0.8rem;
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 7px;
   background: var(--color-white);
-  color: var(--color-account-text-secondary);
+  color: var(--color-text-body);
   cursor: pointer;
   font: inherit;
   font-size: 0.78rem;
@@ -444,7 +444,7 @@
 }
 
 .account-overview .account-btn-cancel {
-  border-color: var(--color-border-subtle);
+  border-color: var(--color-border);
   background: var(--color-white);
   color: var(--color-text-strong);
 }
@@ -473,7 +473,7 @@
 
 .account-overview .account-quick-link:hover {
   transform: translateY(-2px);
-  border-color: var(--color-account-error-border);
+  border-color: var(--color-checkout-error-border);
   text-decoration: none;
 }
 

@@ -3,9 +3,9 @@
 footer .footer-content {
   --footer-muted-color: var(--color-text-secondary);
   --footer-heading-color: var(--color-text-strong);
-  --footer-brand-background: var(--color-surface-neutral);
+  --footer-brand-background: var(--color-surface-subtle);
   --footer-bottom-background: var(--color-white);
-  --footer-social-border: var(--color-border-subtle);
+  --footer-social-border: var(--color-border);
   --footer-social-hover-text: var(--color-accent);
 
   padding: 0;

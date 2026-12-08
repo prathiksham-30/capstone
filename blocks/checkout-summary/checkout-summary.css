@@ -21,7 +21,7 @@
 .checkout-summary .checkout-spinner {
   width: 36px;
   height: 36px;
-  border: 3px solid var(--color-border-subtle);
+  border: 3px solid var(--color-border);
   border-top-color: var(--color-accent);
   border-radius: 50%;
   animation: checkout-spin 0.8s linear infinite;
@@ -90,7 +90,7 @@
 }
 
 .checkout-summary .checkout-btn-secondary {
-  border-color: var(--color-border-subtle);
+  border-color: var(--color-border);
   background: var(--color-bg-card);
   color: var(--color-text-strong);
 }
@@ -130,7 +130,7 @@
   gap: 1rem;
   margin: 0 0 1.75rem;
   padding: 0;
-  color: var(--color-text-muted-contrast);
+  color: var(--color-text-muted);
   counter-reset: checkout-step;
   list-style: none;
 }
@@ -149,7 +149,7 @@
   height: 27px;
   flex: 0 0 27px;
   place-items: center;
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 50%;
   background: var(--color-bg-card);
   color: var(--color-text-secondary);
@@ -187,7 +187,7 @@
 .checkout-summary .checkout-section,
 .checkout-summary .checkout-order-summary,
 .checkout-summary .checkout-confirmed-steps {
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 14px;
   background: var(--color-bg-card);
   box-shadow: 0 5px 22px var(--color-shadow-account);
@@ -264,7 +264,7 @@
 }
 
 .checkout-summary .checkout-field label span {
-  color: var(--color-checkout-text-muted);
+  color: var(--color-text-muted-secondary);
   font-weight: 450;
 }
 
@@ -284,7 +284,7 @@
 }
 
 .checkout-summary .checkout-field input::placeholder {
-  color: var(--color-checkout-text-secondary);
+  color: var(--color-text-muted);
 }
 
 .checkout-summary .checkout-payment-option input[type="radio"] {
@@ -317,7 +317,7 @@
   align-items: center;
   gap: 0.75rem;
   padding: 0.85rem 0.9rem;
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 9px;
   background: var(--color-white);
   cursor: pointer;
@@ -326,7 +326,7 @@
 
 .checkout-summary .checkout-payment-option.active {
   border-color: var(--color-accent);
-  background: var(--color-surface-accent-subtle);
+  background: var(--color-surface-accent);
 }
 
 .checkout-summary .checkout-payment-icon {
@@ -373,7 +373,7 @@
   gap: 0.5rem;
   margin: 0;
   padding-bottom: 1rem;
-  border-bottom: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border);
   color: var(--color-text-strong);
   font-size: 1rem;
   font-weight: 750;
@@ -408,7 +408,7 @@
   height: 58px;
   place-items: center;
   overflow: hidden;
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 8px;
   background: var(--color-surface-subtle);
 }
@@ -416,7 +416,7 @@
 
 
 .checkout-summary .checkout-image-placeholder {
-  color: var(--color-checkout-text-secondary);
+  color: var(--color-text-muted);
   font-size: 1.25rem;
 }
 
@@ -472,7 +472,7 @@
   flex-direction: column;
   gap: 0.7rem;
   padding-top: 0.9rem;
-  border-top: 1px solid var(--color-border-subtle);
+  border-top: 1px solid var(--color-border);
 }
 
 .checkout-summary .checkout-totals-row {
@@ -497,7 +497,7 @@
 .checkout-summary .checkout-totals-divider {
   height: 1px;
   margin: 0.1rem 0;
-  background: var(--color-border-subtle);
+  background: var(--color-border);
 }
 
 .checkout-summary .checkout-totals-row.checkout-totals-total {
@@ -562,7 +562,7 @@
 .checkout-summary .checkout-next-steps {
   margin-top: 1.1rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--color-border-subtle);
+  border-top: 1px solid var(--color-border);
 }
 
 .checkout-summary .checkout-next-steps h3 {
@@ -646,7 +646,7 @@
 .checkout-summary .checkout-confirmed-order {
   min-width: 0;
   padding: 1.2rem;
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   background: var(--color-white);
   box-shadow: 0 8px 24px var(--color-shadow-card);
@@ -725,19 +725,19 @@
   align-items: flex-start;
   gap: 0.7rem;
   padding: 0.9rem;
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 10px;
   background: var(--color-white);
 }
 
 .checkout-summary .checkout-step-complete {
-  border-color: var(--color-checkout-success-border-alt);
+  border-color: var(--color-checkout-success-border);
   background: var(--color-checkout-success-surface-alt);
 }
 
 .checkout-summary .checkout-step-current {
   border-color: var(--color-checkout-error-border);
-  background: var(--color-surface-accent-subtle);
+  background: var(--color-surface-accent);
 }
 
 .checkout-summary .checkout-step-num {
@@ -746,7 +746,7 @@
   height: 30px;
   flex: 0 0 30px;
   place-items: center;
-  border: 1px solid var(--color-border-subtle);
+  border: 1px solid var(--color-border);
   border-radius: 9px;
   background: var(--color-surface-subtle);
   color: var(--color-text-secondary);
@@ -761,7 +761,7 @@
 }
 
 .checkout-summary .checkout-step-current .checkout-step-num {
-  border-color: var(--color-checkout-error-border-strong);
+  border-color: var(--color-search-border-warning);
   background: var(--color-checkout-error-surface);
   color: var(--color-accent);
 }

@@ -15,7 +15,7 @@
 .pdp-spinner {
   width: 40px;
   height: 40px;
-  border: 3px solid var(--color-surface-loading);
+  border: 3px solid var(--color-surface-subtle);
   border-top-color: var(--color-accent);
   border-radius: 50%;
   animation: spin 0.8s linear infinite;
@@ -89,7 +89,7 @@
   width: 100%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
-  border: 1px solid var(--color-product-detail-border-light);
+  border: 1px solid var(--color-border);
   border-radius: 12px;
   background: var(--color-white);
 }
@@ -132,7 +132,7 @@
   align-items: center;
   gap: 0.35rem;
   flex-wrap: wrap;
-  color: var(--color-product-detail-text-muted);
+  color: var(--color-text-muted-secondary);
   font-size: 0.78rem;
 }
 
@@ -266,7 +266,7 @@
 
 .pdp-meta p {
   margin: 0;
-  color: var(--color-product-detail-secondary);
+  color: var(--color-text-secondary);
   font-size: 0.82rem;
 }
 
@@ -325,7 +325,7 @@
   overflow: hidden;
   border: 1px solid var(--color-product-detail-border);
   border-radius: 18px;
-  background: var(--color-product-detail-surface);
+  background: var(--color-surface-subtle);
 }
 
 .pdp-qty-btn,
@@ -396,7 +396,7 @@
 
 .pdp-secure {
   margin: 0.75rem 0 0;
-  color: var(--color-product-detail-secondary);
+  color: var(--color-text-secondary);
   font-size: 0.75rem;
   text-align: center;
 }

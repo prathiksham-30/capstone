@@ -63,7 +63,7 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   border-radius: 10px;
-  background: var(--color-promo-grid-surface);
+  background: var(--color-surface-subtle);
 }
 
 .promo-grid-image img {
@@ -84,7 +84,7 @@
 .promo-grid-placeholder {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, var(--color-surface-skeleton-alt), var(--color-promo-grid-skeleton-end));
+  background: linear-gradient(135deg, var(--color-surface-skeleton-alt), var(--color-surface-subtle));
 }
 
 .promo-grid-card-icon {
