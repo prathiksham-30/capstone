@@ -5,7 +5,7 @@ import { formatPriceInINR } from '../../scripts/currency.js';
 import escapeHTML from '../../scripts/utils.js';
 import { loadFragment } from '../fragment/fragment.js';
 
-const isDesktop = window.matchMedia('(min-width: 900px)');
+const isDesktop = window.matchMedia('(min-width: 901px)');
 
 // Map nav label → DummyJSON API categories (for brand fetching + image)
 const megaMenuCategories = {

@@ -125,6 +125,21 @@
   gap: 1.1rem;
 }
 
+.account-overview .account-eyebrow {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+
+.account-overview .account-quick-link-copy {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
 .account-overview .account-page-heading {
   display: flex;
   align-items: center;
@@ -136,7 +151,7 @@
 .account-overview .account-page-heading h1 {
   margin: 0.3rem 0 0;
   color: var(--color-text-strong);
-  font-size: clamp(1.6rem, 3vw, 2rem);
+  font-size: var(--font-size-fluid-lg);
   font-weight: 780;
   letter-spacing: -0.035em;
 }
@@ -204,13 +219,13 @@
   min-width: 0;
   overflow-wrap: anywhere;
   color: var(--color-text-strong);
-  font-size: clamp(1.05rem, 2vw, 1.4rem);
+  font-size: var(--font-size-fluid-md);
   font-weight: 800;
   line-height: 1.15;
 }
 
 .account-overview .account-stat-spent .account-stat-num {
-  font-size: clamp(0.95rem, 1.6vw, 1.2rem);
+  font-size: var(--font-size-fluid-base);
 }
 
 .account-overview .account-stat-label {
@@ -510,7 +525,7 @@
   outline-offset: 3px;
 }
 
-@media (width <= 1100px) {
+@media (width <= 1200px) {
   .account-overview .account-overview-inner {
     grid-template-columns: 230px minmax(0, 1fr);
     gap: 1rem;
@@ -525,7 +540,7 @@
   }
 }
 
-@media (width <= 760px) {
+@media (width <= 900px) {
   .account-overview .account-overview-inner {
     grid-template-columns: minmax(0, 1fr);
     padding-top: 0.75rem;
@@ -572,7 +587,7 @@
   }
 }
 
-@media (width <= 520px) {
+@media (width <= 600px) {
   .account-overview .account-overview-inner {
     padding-bottom: 1.5rem;
   }

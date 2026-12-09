@@ -1,5 +1,5 @@
 .trust-badges {
-  padding: 2rem clamp(1rem, 3vw, 2.5rem);
+  padding: 2rem var(--space-fluid-sm);
   background: var(--color-bg-card);
 }
 
@@ -47,7 +47,7 @@
   font-size: 0.9rem;
 }
 
-@media (width <= 760px) {
+@media (width <= 900px) {
   .trust-badges-row {
     flex-wrap: wrap;
     gap: 1rem;
@@ -58,7 +58,7 @@
   }
 }
 
-@media (width <= 420px) {
+@media (width <= 600px) {
   .trust-badges-card {
     flex-basis: 100%;
   }

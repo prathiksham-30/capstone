@@ -1,5 +1,5 @@
 .help-cta {
-  padding: 2rem clamp(1rem, 3vw, 2rem);
+  padding: 2rem var(--space-fluid-sm);
   background: var(--color-bg-dark);
   color: var(--color-text-muted);
   text-align: center;

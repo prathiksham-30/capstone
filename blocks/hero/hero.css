@@ -57,7 +57,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 3rem 3rem 3rem clamp(2rem, 5vw, 5rem);
+  padding: 3rem 3rem 3rem var(--space-fluid-xl);
   background: var(--color-midnight);
   color: var(--color-white);
   gap: 0.75rem;
@@ -80,7 +80,7 @@
 }
 
 .hero-slide-title {
-  font-size: clamp(1.6rem, 3vw, 2.8rem);
+  font-size: var(--font-size-fluid-feature);
   font-weight: 800;
   line-height: 1.1;
   color: var(--color-white);
@@ -88,7 +88,7 @@
 }
 
 .hero-slide-subtitle {
-  font-size: clamp(0.85rem, 1.2vw, 1rem);
+  font-size: var(--font-size-fluid-sm);
   color: rgb(var(--color-white-rgb) / 75%);
   line-height: 1.6;
   margin: 0;
@@ -165,7 +165,7 @@
   height: 100%;
   object-fit: contain !important;
   object-position: center !important;
-  padding: clamp(1rem, 3vw, 2.5rem);
+  padding: var(--space-fluid-sm);
   display: block;
   z-index: 1;
   transition: transform 0.7s ease;
@@ -199,8 +199,8 @@
   border-color: var(--color-accent);
 }
 
-.hero-arrow-prev { left: clamp(1.5rem, 4vw, 4rem); }
-.hero-arrow-next { left: clamp(4.5rem, 8vw, 8rem); }
+.hero-arrow-prev { left: 2rem; }
+.hero-arrow-next { left: 5rem; }
 
 /* ── Dots ── */
 .hero-dots {
@@ -231,7 +231,7 @@
 }
 
 /* ── Tablet ── */
-@media (max-width: 900px) {
+@media (width <= 900px) {
   .hero {
     height: auto;
   }
@@ -289,7 +289,7 @@
   }
 }
 
-@media (max-width: 540px) {
+@media (width <= 600px) {
   .hero-slide-right { height: 220px; }
   .hero-slide-left { padding: 1.25rem 1rem; }
   .hero-slide-title { font-size: 1.3rem; }

@@ -55,7 +55,7 @@ main > .section > .product-specs-wrapper {
   line-height: 1.5;
 }
 
-@media (width <= 760px) {
+@media (width <= 900px) {
   main > .section > .product-specs-wrapper {
     width: calc(100% - 2rem);
     padding-top: 1rem;
@@ -67,7 +67,7 @@ main > .section > .product-specs-wrapper {
   }
 }
 
-@media (width <= 480px) {
+@media (width <= 600px) {
   main > .section > .product-specs-wrapper {
     width: calc(100% - 1.25rem);
   }

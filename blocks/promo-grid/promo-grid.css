@@ -1,6 +1,6 @@
 .promo-grid {
   position: relative;
-  padding: 0 clamp(1rem, 2.5vw, 2rem);
+  padding: 0 var(--space-fluid-sm);
 }
 
 .promo-grid-loading {
@@ -162,18 +162,18 @@
 }
 
 /* Responsive */
-@media (max-width: 1199px) and (min-width: 900px) {
+@media (width > 900px) and (width <= 1200px) {
   .promo-grid-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .promo-grid.scroll .promo-grid-card { flex: 0 0 calc(33.333% - 1rem); }
 }
 
-@media (max-width: 899px) and (min-width: 540px) {
-  .promo-grid { padding: 0 clamp(1rem, 2.5vw, 2rem); }
+@media (width > 600px) and (width <= 900px) {
+  .promo-grid { padding: 0 var(--space-fluid-sm); }
   .promo-grid-track { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .promo-grid.scroll .promo-grid-card { flex: 0 0 calc(50% - 0.75rem); }
 }
 
-@media (max-width: 539px) {
+@media (width <= 600px) {
   .promo-grid { padding: 0 1rem; }
   .promo-grid-track { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .promo-grid.scroll > .promo-grid-wrapper { padding: 0 42px; }

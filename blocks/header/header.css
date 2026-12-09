@@ -207,7 +207,7 @@ header nav {
 }
 
 /* Mobile */
-@media (max-width: 900px) {
+@media (width <= 900px) {
   .nav-drop > .mega-menu-panel {
     position: static;
     transform: none;
@@ -330,7 +330,7 @@ header nav {
 }
 
 /* ── Mobile ── */
-@media (max-width: 900px) {
+@media (width <= 900px) {
   .nav-hamburger { display: block; }
 
   nav[aria-expanded="true"] .nav-backdrop {
@@ -698,9 +698,16 @@ header nav {
   color: var(--color-white);
 }
 
-@media (width <= 480px) {
+@media (width <= 600px) {
   .header .mini-cart {
     right: 1rem;
     width: min(360px, calc(100vw - 2rem));
   }
+}
+
+.header .mini-cart-item-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.2rem;
 }

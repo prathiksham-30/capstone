@@ -151,7 +151,7 @@ footer .footer-social-links a:hover {
   color: var(--footer-social-hover-text);
 }
 
-@media (width <= 1024px) {
+@media (width <= 1200px) {
   footer .footer-brand-row {
     grid-template-columns: 1fr 1fr;
     gap: 2rem;
@@ -159,7 +159,7 @@ footer .footer-social-links a:hover {
   }
 }
 
-@media (width <= 540px) {
+@media (width <= 600px) {
   footer .footer-brand-row {
     grid-template-columns: 1fr;
   }

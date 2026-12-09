@@ -179,25 +179,25 @@ main > .section.promo-banner-container {
 /* ── Responsive ── */
 
 /* Large desktop */
-@media (min-width: 1400px) {
+@media (width > 1200px) {
   .promo-banner-title { font-size: 2.6rem; }
   .promo-banner-inner { min-height: 420px; }
 }
 
 /* Laptop */
-@media (max-width: 1200px) {
+@media (width <= 1200px) {
   .promo-banner-content { padding: 2.5rem 2.5rem; }
   .promo-banner-title { font-size: 1.9rem; }
 }
 
 /* Tablet landscape */
-@media (max-width: 1024px) {
+@media (width > 900px) and (width <= 1200px) {
   .promo-banner-content { padding: 2rem 2rem; }
   .promo-banner-title { font-size: 1.7rem; }
 }
 
 /* Tablet portrait — stack vertically */
-@media (max-width: 768px) {
+@media (width <= 900px) {
   .promo-banner {
     margin: 0 0.5rem;
     border-radius: 16px;
@@ -234,7 +234,7 @@ main > .section.promo-banner-container {
 }
 
 /* Mobile */
-@media (max-width: 480px) {
+@media (width <= 600px) {
   .promo-banner {
     margin: 0;
     border-radius: 12px;

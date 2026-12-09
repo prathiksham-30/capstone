@@ -49,7 +49,7 @@ main > .section > .product-gallery-wrapper {
   transform: scale(1.04);
 }
 
-@media (width <= 760px) {
+@media (width <= 900px) {
   main > .section > .product-gallery-wrapper {
     width: calc(100% - 2rem);
     padding-top: 1rem;
@@ -64,7 +64,7 @@ main > .section > .product-gallery-wrapper {
   }
 }
 
-@media (width <= 480px) {
+@media (width <= 600px) {
   main > .section > .product-gallery-wrapper {
     width: calc(100% - 1.25rem);
   }

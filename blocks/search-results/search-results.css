@@ -12,7 +12,7 @@
 }
 
 .search-results .search-hero {
-  padding: clamp(1.25rem, 3vw, 2rem);
+  padding: var(--space-fluid-md);
   border: 1px solid var(--color-search-border);
   border-radius: 18px;
   background: linear-gradient(125deg, var(--color-surface-accent) 0%, var(--color-white) 68%);
@@ -29,7 +29,7 @@
 .search-results .search-hero h1 {
   margin: 0.4rem 0 0;
   color: var(--color-text-strong);
-  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-size: var(--font-size-fluid-xl);
   font-weight: 780;
   letter-spacing: -0.04em;
   line-height: 1.12;
@@ -137,6 +137,15 @@
   font-weight: 750;
   text-decoration: none;
   transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.search-results .search-submit:hover,
+.search-results .search-retry:hover,
+.search-results .search-browse-link:hover {
+  transform: translateY(-1px);
+  background: var(--color-accent-hover);
+  color: var(--color-white);
+  text-decoration: none;
 }
 
 
@@ -381,19 +390,19 @@
   outline-offset: 3px;
 }
 
-@media (width <= 1050px) {
+@media (width <= 1200px) {
   .search-results .product-teaser-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (width <= 760px) {
+@media (width <= 900px) {
   .search-results .product-teaser-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (width <= 520px) {
+@media (width <= 600px) {
   .search-results .search-inner {
     gap: 1rem;
     padding: 1.25rem 0.75rem 2.5rem;

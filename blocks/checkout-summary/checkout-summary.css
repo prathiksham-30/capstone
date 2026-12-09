@@ -2,6 +2,14 @@
   color: var(--color-text-strong);
 }
 
+.checkout-summary .checkout-page-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
 .checkout-summary .checkout-loading,
 .checkout-summary .checkout-empty {
   display: flex;
@@ -53,7 +61,7 @@
 }
 
 .checkout-summary .checkout-empty h1 {
-  font-size: clamp(1.7rem, 3vw, 2.2rem);
+  font-size: var(--font-size-fluid-lg);
 }
 
 .checkout-summary .checkout-eyebrow {
@@ -109,7 +117,7 @@
 
 .checkout-summary .checkout-title {
   margin-top: 0.35rem;
-  font-size: clamp(1.8rem, 3vw, 2.35rem);
+  font-size: var(--font-size-fluid-lg);
 }
 
 .checkout-summary .checkout-back-link {
@@ -413,6 +421,13 @@
   background: var(--color-surface-subtle);
 }
 
+.checkout-summary .checkout-item-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 
 
 .checkout-summary .checkout-image-placeholder {
@@ -603,7 +618,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(250px, 310px);
   align-items: center;
   gap: 2rem;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  padding: var(--space-fluid-lg);
   border: 1px solid var(--color-checkout-success-border);
   border-radius: 18px;
   background: linear-gradient(120deg, var(--color-checkout-success-gradient-start) 0%, var(--color-checkout-success-gradient-end) 65%, var(--color-white) 100%);
@@ -611,7 +626,7 @@
 
 .checkout-summary .checkout-confirmed-title {
   margin-top: 0.8rem;
-  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-size: var(--font-size-fluid-xl);
   line-height: 1.12;
 }
 
@@ -666,7 +681,7 @@
   margin: 0;
   color: var(--color-accent);
   font-family: monospace;
-  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  font-size: var(--font-size-fluid-base);
   font-weight: 750;
   overflow-wrap: anywhere;
 }
@@ -678,7 +693,7 @@
 }
 
 .checkout-summary .checkout-confirmed-steps {
-  padding: clamp(1rem, 3vw, 1.5rem);
+  padding: var(--space-fluid-xs);
 }
 
 .checkout-summary .checkout-confirmed-steps-heading {
@@ -815,7 +830,7 @@
   }
 }
 
-@media (width <= 560px) {
+@media (width <= 600px) {
   .checkout-summary .checkout-page {
     width: min(100% - 1rem, 1120px);
     padding-top: 1.5rem;

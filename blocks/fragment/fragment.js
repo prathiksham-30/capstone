@@ -34,12 +34,31 @@ export async function loadFragment(path) {
       resetAttributeBase('img', 'src');
       resetAttributeBase('source', 'srcset');
 
-      decorateMain(main);
+      await decorateMain(main);
       await loadSections(main);
       return main;
     }
   }
   return null;
+}
+
+/**
+ * Replaces links to fragments with the loaded fragment content.
+ * @param {Element} main The container element
+ */
+export async function buildFragmentAutoBlocks(main) {
+  const fragments = [...main.querySelectorAll('a[href*="/fragments/"]')]
+    .filter((fragment) => !fragment.closest('.fragment'));
+  await Promise.all(fragments.map(async (fragment) => {
+    try {
+      const { pathname } = new URL(fragment.href);
+      const loadedFragment = await loadFragment(pathname);
+      fragment.parentElement.replaceWith(...loadedFragment.children);
+    } catch (error) {
+      // eslint-disable-next-line no-console
+      console.error('Fragment loading failed', error);
+    }
+  }));
 }
 
 export default async function decorate(block) {
