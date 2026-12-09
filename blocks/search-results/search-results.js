@@ -1,5 +1,4 @@
 import { searchProducts } from '../../scripts/api.js';
-import { searchPages } from '../../scripts/query-index.js';
 import {
   createProductSortSelect,
   loadProductTeaserStyles,
@@ -29,46 +28,6 @@ function renderSearchHeader(query, count, hasProducts) {
     header.append(countLabel);
   }
   return { header, sort };
-}
-
-function renderPageResults(pages) {
-  const section = document.createElement('section');
-  section.className = 'search-pages';
-  const heading = document.createElement('h2');
-  heading.className = 'search-pages-heading';
-  heading.textContent = 'Pages';
-  const list = document.createElement('ul');
-  list.className = 'search-pages-list';
-
-  pages.forEach((page) => {
-    if (typeof page.path !== 'string'
-        || !page.path.startsWith('/')
-        || typeof page.title !== 'string'
-        || !page.title.trim()) return;
-    const url = new URL(page.path, window.location.origin);
-    if (url.origin !== window.location.origin) return;
-
-    const item = document.createElement('li');
-    item.className = 'search-page-item';
-    const link = document.createElement('a');
-    link.className = 'search-page-link';
-    link.href = url.pathname + url.search + url.hash;
-    link.textContent = page.title.replace(/\s*\|\s*ShopEdge\s*$/i, '').trim();
-    item.append(link);
-
-    if (typeof page.description === 'string' && page.description.trim()) {
-      const description = document.createElement('p');
-      description.className = 'search-page-description';
-      description.textContent = page.description.trim();
-      item.append(description);
-    }
-
-    list.append(item);
-  });
-
-  if (!list.childElementCount) return null;
-  section.append(heading, list);
-  return section;
 }
 
 function renderPlaceholder(resultsArea) {
@@ -179,32 +138,22 @@ export default async function decorate(block) {
     resultsArea.querySelector('strong').textContent = query;
 
     try {
-      const [productsResult, pagesResult] = await Promise.allSettled([
+      const [productsResult] = await Promise.allSettled([
         searchProducts(query, 20),
-        searchPages(query),
       ]);
       if (requestId !== latestRequest) return;
 
       const productSearchFailed = productsResult.status === 'rejected';
-      const pageSearchFailed = pagesResult.status === 'rejected';
-      if (productSearchFailed && pageSearchFailed) {
-        throw productsResult.reason;
-      }
-
       const products = productsResult.status === 'fulfilled' ? productsResult.value : [];
-      const pages = pagesResult.status === 'fulfilled' ? pagesResult.value : [];
-      const pageResults = renderPageResults(pages);
-      if (!products.length && !pageResults) {
-        if (productSearchFailed || pageSearchFailed) {
-          throw productSearchFailed ? productsResult.reason : pagesResult.reason;
-        }
+      if (!products.length) {
+        if (productSearchFailed) throw productsResult.reason;
         showNoResults(query);
         return;
       }
 
       const { header, sort } = renderSearchHeader(
         query,
-        products.length + (pageResults ? pageResults.querySelectorAll('.search-page-item').length : 0),
+        products.length,
         products.length > 0,
       );
       const content = [header];
@@ -222,8 +171,7 @@ export default async function decorate(block) {
         content.push(grid);
         sort.addEventListener('change', () => renderGrid(sortProducts(products, sort.value)));
       }
-      if (pageResults) content.push(pageResults);
-      if (productSearchFailed || pageSearchFailed) {
+      if (productSearchFailed) {
         const notice = document.createElement('p');
         notice.className = 'search-partial-error';
         notice.setAttribute('role', 'status');

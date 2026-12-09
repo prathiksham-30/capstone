@@ -1,6 +1,5 @@
 import { fetchProductsByApiCategory } from '../../scripts/api.js';
 import { getProductWithBestImage } from '../../scripts/product-utils.js';
-import { getPagesByPath } from '../../scripts/query-index.js';
 
 export default async function decorate(block) {
   const rows = [...block.querySelectorAll(':scope > div')];
@@ -15,30 +14,6 @@ export default async function decorate(block) {
       description: cols[3]?.textContent.trim(),
     };
   }).filter((category) => category.key === 'category' && category.slug && category.name);
-
-  if (!categories.length) {
-    try {
-      const pages = await getPagesByPath('/category/');
-      categories = pages.map((page) => {
-        const path = typeof page.path === 'string'
-          ? page.path.split(/[?#]/)[0].replace(/\/+$/, '')
-          : '';
-        const slug = path.split('/').pop();
-        return {
-          slug,
-          name: typeof page.title === 'string'
-            ? page.title.replace(/\s*\|\s*ShopEdge\s*$/i, '').trim()
-            : '',
-          description: typeof page.description === 'string' ? page.description.trim() : '',
-        };
-      }).filter((category) => category.slug && category.name);
-    } catch (error) {
-      // Category cards are optional when there is no authored config.
-      // eslint-disable-next-line no-console
-      console.warn('Unable to load promo-grid categories from the query index', error);
-      return;
-    }
-  }
 
   if (!categories.length) return;
 
